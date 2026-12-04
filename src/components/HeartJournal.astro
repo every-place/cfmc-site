@@ -1,0 +1,30 @@
+---
+// "The Caregiver's Heart Journal" feature. Set heartJournalUrl in src/data/site.json
+// to the shop or Amazon link and the button appears; until then it says "Coming soon".
+import site from '../data/site.json';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const url = (site as { heartJournalUrl?: string }).heartJournalUrl;
+---
+<div class="split">
+  <img src="/images/heart-journal-cover.webp" alt="Cover of The Caregiver's Heart Journal: a 30-Day Guided Journal for Rest, Reflection, and Renewal" width="900" height="1165" loading="lazy" />
+  <div>
+    <p class="eyebrow">{url ? 'Now available' : 'Coming soon'}</p>
+    <h2>The Caregiver's <span class="script">Heart Journal</span></h2>
+    <p><em>A 30-Day Guided Journal for Rest, Reflection, and Renewal</em>, written and created by Kristen Dean.</p>
+    <p>A gentle 30-day journey that gives you a quiet place to pause, breathe, and reconnect with yourself. You don't have to have all the answers, and you don't have to be strong every day.</p>
+    {!compact && (
+      <ul>
+        <li>Thoughtful reflection questions and compassionate daily prompts</li>
+        <li>Simple self-care inspiration for the hard days</li>
+        <li>A resource page with helpful contacts and support</li>
+        <li>Skip a day or start over any time. There's no falling behind.</li>
+      </ul>
+    )}
+    {url ? (
+      <p><a class="btn" href={url} rel="noopener">Get the Heart Journal</a></p>
+    ) : (
+      <p class="meta">Coming very soon. <em>Your heart deserves care, too.</em></p>
+    )}
+  </div>
+</div>

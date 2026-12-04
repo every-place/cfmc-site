@@ -22,7 +22,7 @@ app_title: Caring for My Caregivers Editor
 site_url: https://caringformycaregivers.com
 display_url: https://caringformycaregivers.com
 logo:
-  src: /images/logo.jpg
+  src: /images/logo-sm.webp
 
 # Photos go into the site itself. Big phone photos are shrunk and converted to WebP
 # automatically so pages stay fast.

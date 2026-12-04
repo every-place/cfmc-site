@@ -15,7 +15,9 @@ Built with [Astro](https://astro.build) as a static site and hosted on Cloudflar
 | Caregiver Resources | `src/pages/resources.astro` with the list in `src/data/resources.json` |
 | Contact | `src/pages/contact.astro` |
 
-Site-wide settings (contact email, Facebook / YouTube / Instagram links) live in `src/data/site.json`. Links left blank are hidden.
+Site-wide settings (contact email, Facebook / YouTube / Instagram links, and `heartJournalUrl`) live in `src/data/site.json`. Links left blank are hidden. Put the shop or Amazon link for The Caregiver's Heart Journal in `heartJournalUrl` and a "Get the Heart Journal" button appears on the home and Coming Soon pages.
+
+**Branding:** colors and fonts come from the official logo (`public/images/logo.webp`) and The Caregiver's Heart Journal: berry/plum, blush pink and lavender, with Playfair Display headings and Great Vibes script accents. Tokens are at the top of `src/styles/global.css`.
 
 ## Coming Soon switch
 
