@@ -1,4 +1,4 @@
-// Paid downloads (The Caregiver's Heart Journal, and later the activity book).
+// Paid downloads for the Store (see src/data/products.json).
 //
 // Flow: the buyer pays on a Stripe Payment Link. Stripe sends them back to
 //   /thank-you?session_id={CHECKOUT_SESSION_ID}
@@ -9,17 +9,23 @@
 //
 // Cloudflare secrets (Worker > Settings > Variables and Secrets):
 //   STRIPE_SECRET_KEY            a Stripe restricted key with "Checkout Sessions: Read"
-//   HEART_JOURNAL_PAYMENT_LINK   optional: the Payment Link id (plink_...) so only
-//                                purchases from that link unlock the journal
+//   <PRODUCT>_PAYMENT_LINK       optional, per product (e.g. HEART_JOURNAL_PAYMENT_LINK):
+//                                the Payment Link id (plink_...) so only purchases from
+//                                that link unlock that product's file
 
-const PRODUCTS = {
-  'heart-journal': {
-    name: "The Caregiver's Heart Journal",
-    object: 'heart-journal.pdf', // file name inside the R2 bucket
-    filename: 'The-Caregivers-Heart-Journal.pdf', // name the buyer's device saves
-    paymentLinkEnv: 'HEART_JOURNAL_PAYMENT_LINK',
-  },
-};
+// Products and their R2 file names live in src/data/products.json (shared with the Store page).
+import productList from '../src/data/products.json';
+const PRODUCTS = Object.fromEntries(productList.map((p) => [p.slug, {
+  name: p.name,
+  object: p.file, // file name inside the R2 bucket
+  filename: p.downloadName, // name the buyer's device saves
+  paymentLinkEnv: p.paymentLinkEnv,
+  paymentLinkId: p.paymentLinkId, // plink_... (not secret); env var overrides
+  onSale: Boolean(p.buyUrl),
+}]));
+// With more than one product on sale, each must name its Payment Link, or a receipt
+// for one product could unlock another.
+const ON_SALE = productList.filter((p) => p.buyUrl).length;
 
 // A buyer can re-download for this long after paying (new device, lost file).
 const DOWNLOAD_WINDOW_DAYS = 60;
@@ -27,14 +33,14 @@ const DOWNLOAD_WINDOW_DAYS = 60;
 export async function handleDownload(request, env, url) {
   const slug = url.pathname.replace(/^\/download\//, '').replace(/\/$/, '');
   const product = PRODUCTS[slug];
-  if (!product) return message(404, "We couldn't find that download.");
+  if (!product || !product.onSale) return message(404, "We couldn't find that download.");
 
   const sessionId = url.searchParams.get('session_id') || '';
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)) {
     return message(400, 'This download link is missing its purchase code. Please use the link on your thank-you page or in your receipt email.');
   }
   if (!env.STRIPE_SECRET_KEY || !env.DOWNLOADS) {
-    return message(503, 'Downloads are not set up yet. Please email us and we will send your journal right away.');
+    return message(503, 'Downloads are not set up yet. Please email us and we will send your download right away.');
   }
 
   const res = await fetch(`https://api.stripe.com/v1/checkout/sessions/${sessionId}`, {
@@ -47,7 +53,10 @@ export async function handleDownload(request, env, url) {
   const paid = session.status === 'complete' && ['paid', 'no_payment_required'].includes(session.payment_status);
   if (!paid) return message(402, "This purchase isn't complete yet. If you just paid, wait a minute and try again.");
 
-  const expectedLink = env[product.paymentLinkEnv];
+  const expectedLink = env[product.paymentLinkEnv] || product.paymentLinkId;
+  if (!expectedLink && ON_SALE > 1) {
+    return message(503, 'Your purchase is confirmed, but this download is not fully set up yet. Please email us and we will send it right away.');
+  }
   if (expectedLink && session.payment_link !== expectedLink) {
     return message(403, 'This purchase is for a different product.');
   }

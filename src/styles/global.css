@@ -165,3 +165,9 @@ h1 .script, h2 .script { font-size: 1.35em; }
 .journal li { padding-left: 1.6em; position: relative; margin-bottom: .35em; }
 .journal li::before { content: '\2665'; color: var(--rose); position: absolute; left: 0; }
 .coming-soon .journal { border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 24px; margin: 32px 0; text-align: left; }
+
+/* Store */
+.journal.alt-tone { background: linear-gradient(135deg, var(--cream) 0%, var(--lavender-soft) 100%); border-top: 0; }
+.product-placeholder { max-width: 340px; width: 100%; aspect-ratio: 900 / 1165; margin: 0 auto; border-radius: 10px; background: var(--cream-soft); display: grid; place-items: center; box-shadow: 0 14px 40px rgba(90,10,51,.15); }
+.journal .product-placeholder img { width: 70%; box-shadow: none; border-radius: 50%; }
+.journal .product + .product { margin-top: 48px; }

@@ -1,0 +1,28 @@
+---
+// One product from src/data/products.json. Shows "Coming soon" until buyUrl is set.
+import type { Product } from '../data/products';
+interface Props { product: Product; compact?: boolean; headingLevel?: 2 | 3 }
+const { product: p, compact = false, headingLevel = 2 } = Astro.props;
+const H = `h${headingLevel}`;
+---
+<div class="split product">
+  {p.image ? (
+    <img src={p.image} alt={p.imageAlt} width={p.imageWidth} height={p.imageHeight} loading="lazy" />
+  ) : (
+    <div class="product-placeholder" aria-hidden="true"><img src="/images/logo.webp" alt="" width="600" height="600" loading="lazy" /></div>
+  )}
+  <div>
+    <p class="eyebrow">{p.buyUrl ? 'Now available' : 'Coming soon'}</p>
+    <H>{p.name}</H>
+    {p.subtitle && <p><em>{p.subtitle}</em>, by Kristen Dean.</p>}
+    <p>{p.description}</p>
+    {!compact && p.bullets.length > 0 && <ul>{p.bullets.map((b) => <li>{b}</li>)}</ul>}
+    {p.buyUrl ? (
+      <p><a class="btn" href={p.buyUrl} rel="noopener">{p.buyLabel}</a></p>
+    ) : (
+      <p class="meta">Coming very soon. <em>Your heart deserves care, too.</em></p>
+    )}
+    {!compact && p.format && <p class="meta">{p.format}</p>}
+    {p.disclaimer && <p class="meta">{p.disclaimer}</p>}
+  </div>
+</div>

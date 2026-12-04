@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
 import site from '../data/site.json';
-import HeartJournal from '../components/HeartJournal.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { products } from '../data/products';
 
 // alwaysShow: render this page even while Coming Soon is on (e.g. the purchase thank-you page).
 interface Props { title?: string; description?: string; image?: string; alwaysShow?: boolean; noindex?: boolean }
@@ -15,6 +16,7 @@ const links = [
   { href: '/stories', label: 'Grandma Rose & Lily' },
   { href: '/blog', label: 'Blog' },
   { href: '/resources', label: 'Resources' },
+  { href: '/store', label: 'Store' },
   { href: '/contact', label: 'Contact' },
 ];
 const isCurrent = (href: string) => href === '/' ? path === '/' : path.startsWith(href);
@@ -58,7 +60,7 @@ const socials = [
         {site.contactEmail && (
           <p><a class="btn" href={`mailto:${site.contactEmail}`}>Email {site.contactEmail}</a></p>
         )}
-        <section class="journal"><HeartJournal compact /></section>
+        <section class="journal">{products.filter((p) => p.buyUrl || p.slug === 'heart-journal').map((p) => <ProductCard product={p} compact headingLevel={2} />)}</section>
         <div class="note">
           <p><strong>Caregiver, if you're struggling, you don't have to carry it alone.</strong> In the U.S., call or text <strong>988</strong> any time, or call the Alzheimer's Association 24/7 Helpline at <strong style="white-space:nowrap">1-800-272-3900</strong>.</p>
         </div>
