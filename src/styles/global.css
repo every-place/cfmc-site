@@ -1,16 +1,21 @@
 :root {
-  --cream: #fbf1ce;
-  --cream-soft: #fdf8e9;
-  --paper: #fffdf6;
-  --burgundy: #7a1f2b;
-  --burgundy-dark: #5c1520;
-  --plum: #3a1f33;
-  --gold: #b07a3a;
-  --text: #2f2229;
-  --muted: #6b5a60;
-  --line: #ead9b4;
-  --radius: 14px;
-  --serif: 'Lora', Georgia, 'Times New Roman', serif;
+  /* Brand palette from the official logo and The Caregiver's Heart Journal (Dec 2026). */
+  --cream: #fbe6ea;        /* soft blush: header, hero */
+  --cream-soft: #fff8f8;   /* page background */
+  --paper: #ffffff;
+  --burgundy: #93174c;     /* logo ring: buttons, links */
+  --burgundy-dark: #6e0f39;
+  --plum: #5a0a33;         /* logo lettering: headings, footer */
+  --gold: #b3305a;         /* deep rose: small labels (kept name for older rules) */
+  --rose: #e8557a;         /* logo hearts: decorative only */
+  --lavender: #8e6bb8;     /* journal lavender */
+  --lavender-soft: #f4eefa;
+  --text: #3a1f2b;
+  --muted: #6d5560;
+  --line: #f0d3da;
+  --radius: 16px;
+  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --script: 'Great Vibes', 'Brush Script MT', cursive;
   --sans: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --max: 1100px;
 }
@@ -43,16 +48,16 @@ p { margin: 0 0 1em; }
 .site-header { background: var(--cream); border-bottom: 1px solid var(--line); }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--plum); }
-.brand img { width: 56px; height: 56px; border-radius: 50%; }
-.brand span { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; }
+.brand img { width: 60px; height: 60px; }
+.brand span { font-family: var(--script); font-size: 1.9rem; font-weight: 400; line-height: 1; color: var(--plum); }
 .nav { display: flex; gap: 4px 18px; flex-wrap: wrap; }
 .nav a { text-decoration: none; color: var(--plum); font-weight: 600; font-size: 1rem; padding: 4px 0; border-bottom: 2px solid transparent; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--burgundy); border-bottom-color: var(--gold); }
 .menu-toggle { display: none; }
 
 @media (max-width: 760px) {
-  .brand img { width: 44px; height: 44px; }
-  .brand span { font-size: 1.02rem; }
+  .brand img { width: 46px; height: 46px; }
+  .brand span { font-size: 1.5rem; }
   .site-header .container { gap: 8px; }
   .menu-toggle { display: inline-flex; align-items: center; gap: 6px; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 1rem; color: var(--plum); cursor: pointer; }
   .nav { display: none; width: 100%; flex-direction: column; padding: 4px 0 10px; }
@@ -68,8 +73,9 @@ main { display: block; }
 .lead { font-size: 1.25rem; color: var(--muted); }
 .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; font-weight: 700; color: var(--gold); margin-bottom: .5em; }
 
-.hero { padding: 64px 0 56px; text-align: center; background: radial-gradient(ellipse at top, var(--cream) 0%, var(--cream-soft) 70%); }
-.hero img { width: 180px; height: 180px; margin: 0 auto 20px; border-radius: 50%; }
+.hero { padding: 64px 0 56px; text-align: center; background: radial-gradient(ellipse at top, var(--cream) 0%, var(--lavender-soft) 45%, var(--cream-soft) 80%); }
+.hero img { width: 260px; height: 260px; margin: 0 auto 20px; filter: drop-shadow(0 8px 24px rgba(147,23,76,.18)); }
+@media (max-width: 760px) { .hero img { width: 200px; height: 200px; } }
 .hero p { max-width: 640px; margin-left: auto; margin-right: auto; }
 
 .btn { display: inline-block; background: var(--burgundy); color: #fff; text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 999px; }
@@ -117,15 +123,45 @@ main { display: block; }
 .prose blockquote { margin: 1.5em 0; padding: 4px 20px; border-left: 4px solid var(--gold); color: var(--muted); font-style: italic; }
 
 /* Footer */
-.site-footer { background: var(--plum); color: #f3e6d0; padding: 40px 0; font-size: 1rem; }
-.site-footer a { color: #fbe3b0; }
+.site-footer { background: var(--plum); color: #fbe6ea; padding: 40px 0; font-size: 1rem; }
+.site-footer a { color: #ffd1dc; }
 .site-footer .container { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; }
 .site-footer nav { display: flex; gap: 8px 18px; flex-wrap: wrap; }
 .site-footer small { display: block; opacity: .8; margin-top: 8px; }
 
 /* Coming soon (site.json "comingSoon": true) */
-.coming-soon { min-height: 100vh; display: flex; align-items: center; text-align: center; padding: 48px 0; background: radial-gradient(ellipse at top, var(--cream) 0%, var(--cream-soft) 70%); }
-.coming-soon img { width: 200px; height: 200px; margin: 0 auto 24px; border-radius: 50%; }
+.coming-soon { min-height: 100vh; text-align: center; padding: 48px 0; background: radial-gradient(ellipse at top, var(--cream) 0%, var(--lavender-soft) 45%, var(--cream-soft) 80%); }
+.coming-soon img.logo { width: 260px; height: 260px; margin: 0 auto 20px; filter: drop-shadow(0 8px 24px rgba(147,23,76,.18)); }
 .coming-soon h1 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); }
 .coming-soon .btn { margin: 8px 0 32px; overflow-wrap: anywhere; }
 .coming-soon .note { text-align: left; }
+
+/* Brand touches */
+.script { font-family: var(--script); font-weight: 400; color: var(--burgundy); line-height: 1.1; }
+h1 .script, h2 .script { font-size: 1.35em; }
+.hearts { color: var(--rose); letter-spacing: .3em; font-size: 1.1rem; }
+.divider { display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--rose); margin: 8px auto 20px; max-width: 320px; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1.5px; background: linear-gradient(90deg, transparent, var(--burgundy)); }
+.divider::after { background: linear-gradient(90deg, var(--burgundy), transparent); }
+.btn { box-shadow: 0 4px 14px rgba(147,23,76,.22); }
+.btn.ghost { box-shadow: none; }
+
+/* Support / Encourage / Empower */
+.pillars { display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px) { .pillars { grid-template-columns: 1fr; } }
+.pillar { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 24px; text-align: center; box-shadow: 0 6px 24px rgba(90,10,51,.06); }
+.pillar .heart { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--cream); color: var(--rose); font-size: 1.5rem; margin-bottom: 8px; }
+.pillar h3 { font-family: var(--script); font-weight: 400; font-size: 2.4rem; color: var(--burgundy); margin: 0 0 4px; }
+.pillar p { color: var(--text); }
+.pillar .more { font-weight: 600; }
+
+/* Heart Journal feature */
+.journal { background: linear-gradient(135deg, var(--lavender-soft) 0%, var(--cream) 100%); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.journal .split { grid-template-columns: 2fr 3fr; }
+@media (max-width: 760px) { .journal .split { grid-template-columns: 1fr; } }
+.journal img { max-width: 340px; width: 100%; margin: 0 auto; border-radius: 10px; box-shadow: 0 14px 40px rgba(90,10,51,.25); }
+.journal h2 { margin-top: 0; }
+.journal ul { padding-left: 0; list-style: none; }
+.journal li { padding-left: 1.6em; position: relative; margin-bottom: .35em; }
+.journal li::before { content: '\2665'; color: var(--rose); position: absolute; left: 0; }
+.coming-soon .journal { border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 24px; margin: 32px 0; text-align: left; }
