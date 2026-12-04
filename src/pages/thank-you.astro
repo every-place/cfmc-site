@@ -1,0 +1,40 @@
+---
+// Where Stripe sends buyers after paying:
+//   https://caringformycaregivers.com/thank-you?session_id={CHECKOUT_SESSION_ID}
+// Shown even while Coming Soon is on. The download button checks the purchase with Stripe.
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="Thank you" description="Thank you for your purchase." alwaysShow noindex>
+  <section class="hero">
+    <div class="container narrow">
+      <img src="/images/heart-journal-cover.webp" alt="The Caregiver's Heart Journal cover" width="900" height="1165" style="width:220px;height:auto;border-radius:10px;box-shadow:0 14px 40px rgba(90,10,51,.25)" />
+      <h1>Thank you, <span class="script">dear caregiver.</span></h1>
+      <div class="divider" aria-hidden="true">&#9829;</div>
+      <p class="lead">Your copy of <em>The Caregiver's Heart Journal</em> is ready.</p>
+      <p id="download-wrap" hidden><a class="btn" id="download" href="#">Download your journal (PDF)</a></p>
+      <p id="no-session" class="note" hidden>We couldn't find your purchase code on this page. Please use the link in your Stripe receipt email, or write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> and Kristen will send your journal.</p>
+      <div class="card" style="text-align:left;margin-top:28px">
+        <h3>A few tips</h3>
+        <ul>
+          <li>Save the PDF somewhere easy to find, like your Files or Books app.</li>
+          <li>You can print it at home, or fill it in on a tablet with a PDF app.</li>
+          <li>Bookmark this page. The download link works for 60 days if you need it again on another device.</li>
+          <li>It's for your personal use. Please send friends here to get their own copy.</li>
+        </ul>
+        <p>Questions? Email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+      </div>
+      <p style="margin-top:28px"><em>Your heart deserves care, too.</em> &#9829; Kristen</p>
+    </div>
+  </section>
+  <script>
+    const id = new URLSearchParams(location.search).get('session_id');
+    if (id && /^cs_(test|live)_[A-Za-z0-9]+$/.test(id)) {
+      const a = document.getElementById('download') as HTMLAnchorElement;
+      a.href = `/download/heart-journal?session_id=${encodeURIComponent(id)}`;
+      document.getElementById('download-wrap')!.hidden = false;
+    } else {
+      document.getElementById('no-session')!.hidden = false;
+    }
+  </script>
+</Base>
