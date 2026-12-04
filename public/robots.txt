@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /oauth/
+Disallow: /download/
+Disallow: /thank-you
 
 Sitemap: https://caringformycaregivers.com/sitemap-index.xml

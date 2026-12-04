@@ -3,8 +3,10 @@ import '../styles/global.css';
 import site from '../data/site.json';
 import HeartJournal from '../components/HeartJournal.astro';
 
-interface Props { title?: string; description?: string; image?: string; }
-const { title, description = site.tagline, image = '/images/og.jpg' } = Astro.props;
+// alwaysShow: render this page even while Coming Soon is on (e.g. the purchase thank-you page).
+interface Props { title?: string; description?: string; image?: string; alwaysShow?: boolean; noindex?: boolean }
+const { title, description = site.tagline, image = '/images/og.jpg', alwaysShow = false, noindex = false } = Astro.props;
+const comingSoon = site.comingSoon && !alwaysShow;
 const fullTitle = title ? `${title} | ${site.name}` : site.name;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
@@ -39,13 +41,13 @@ const socials = [
     <meta property="og:image" content={new URL(image, Astro.site)} />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#fbe6ea" />
-    {site.comingSoon && <meta name="robots" content="noindex" />}
+    {(site.comingSoon || noindex) && <meta name="robots" content="noindex" />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    {site.comingSoon ? (
+    {comingSoon ? (
     <main id="main" class="coming-soon">
       <div class="container narrow">
         <img class="logo" src="/images/logo.webp" alt="Caring for My Caregivers: Support, Encourage, Empower" width="600" height="600" />

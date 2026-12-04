@@ -13,12 +13,15 @@
     { "pattern": "caringformycaregivers.com", "custom_domain": true },
     { "pattern": "www.caringformycaregivers.com", "custom_domain": true }
   ],
+  // Private storage for paid PDFs (worker/downloads.js). Create the bucket in Cloudflare
+  // (R2 > Create bucket > cfmc-downloads) before deploying, or the deploy fails.
+  "r2_buckets": [{ "binding": "DOWNLOADS", "bucket_name": "cfmc-downloads" }],
   // Branch/PR preview builds run `wrangler preview`, which requires this block (it can be empty).
   "previews": {},
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/oauth/*", "/admin", "/admin/*"],
+    "run_worker_first": ["/oauth/*", "/admin", "/admin/*", "/download/*"],
     "not_found_handling": "404-page"
   }
 }

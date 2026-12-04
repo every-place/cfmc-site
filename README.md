@@ -23,6 +23,20 @@ Site-wide settings (contact email, Facebook / YouTube / Instagram links, and `he
 
 While `"comingSoon": true` is set in `src/data/site.json`, every page shows only a Coming Soon page (logo, contact email, caregiver support line), search engines are told not to index it, and the sitemap and RSS feed are empty. The blog editor at `/admin` keeps working, so posts can be written before launch. **To launch, change it to `false` and commit.**
 
+## Selling the Heart Journal (paid PDF)
+
+Buyers pay on a **Stripe Payment Link**. Stripe sends them to `/thank-you?session_id=...`, and the download button there hits `/download/heart-journal`. `worker/downloads.js` asks Stripe whether that checkout was paid, then streams the PDF from the private R2 bucket `cfmc-downloads`. The PDF is never in `public/` or `dist/`. Links work for 60 days after purchase.
+
+One-time setup:
+
+1. **R2 bucket** (do this before merging, or the deploy fails): Cloudflare → **R2 Object Storage** → **Create bucket** → name `cfmc-downloads`. Open it → **Upload** the approved journal PDF and name it exactly `heart-journal.pdf`.
+2. **Stripe Payment Link:** Stripe → **Product catalog** → **Add product** ("The Caregiver's Heart Journal", one-time price). Then **Payment Links** → **New** → that product → **After payment** tab → **Don't show confirmation page** → redirect to `https://caringformycaregivers.com/thank-you?session_id={CHECKOUT_SESSION_ID}`. Create it and copy the link (`https://buy.stripe.com/...`) and its id (`plink_...`).
+3. **Stripe key:** Stripe → **Developers** → **API keys** → **Create restricted key** → give it **Checkout Sessions: Read** only → copy it (`rk_live_...`).
+4. **Cloudflare secrets:** Workers & Pages → `cfmc-site` → **Settings** → **Variables and Secrets** → **Add**, type **Secret**: `STRIPE_SECRET_KEY` = the restricted key, and `HEART_JOURNAL_PAYMENT_LINK` = the `plink_...` id.
+5. **Button:** put the `https://buy.stripe.com/...` link in `heartJournalUrl` in `src/data/site.json`. "Get the Heart Journal" buttons appear on the home and Coming Soon pages.
+
+To replace the PDF later, upload a new `heart-journal.pdf` to the bucket. No code change is needed.
+
 ## Common edits
 
 **New blog post:** add a file to `src/content/blog/`, e.g. `my-post.md`. The file name becomes the URL (`/blog/my-post`).
