@@ -21,7 +21,7 @@
     "downloadName": "The-Caregivers-Heart-Journal.pdf",
     "paymentLinkEnv": "HEART_JOURNAL_PAYMENT_LINK",
     "disclaimer": "This journal is for personal reflection and emotional support. It is not a substitute for professional medical or mental-health advice.",
-    "paymentLinkId": ""
+    "paymentLinkId": "plink_1UisFAGzW6mclEERZX3FwKF1"
   },
   {
     "slug": "dementia-care-cards",
@@ -40,6 +40,6 @@
     "downloadName": "Dementia-Care-Cards.pdf",
     "paymentLinkEnv": "DEMENTIA_CARE_CARDS_PAYMENT_LINK",
     "disclaimer": "These cards share general caregiving ideas. They are not a substitute for advice from your loved one's doctor or care team.",
-    "paymentLinkId": ""
+    "paymentLinkId": "plink_1Uj9GyGzW6mclEERgsPAgdDQ"
   }
 ]
