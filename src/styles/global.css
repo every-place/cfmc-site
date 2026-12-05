@@ -171,3 +171,10 @@ h1 .script, h2 .script { font-size: 1.35em; }
 .product-placeholder { max-width: 340px; width: 100%; aspect-ratio: 900 / 1165; margin: 0 auto; border-radius: 10px; background: var(--cream-soft); display: grid; place-items: center; box-shadow: 0 14px 40px rgba(90,10,51,.15); }
 .journal .product-placeholder img { width: 70%; box-shadow: none; border-radius: 50%; }
 .journal .product + .product { margin-top: 48px; }
+
+/* Kristen's welcome note on the home page */
+.intro { padding-top: 8px; }
+.intro p { font-size: 1.15rem; line-height: 1.75; }
+.intro .signoff { font-family: var(--serif); font-style: italic; color: var(--burgundy); }
+.intro .signoff span { font-style: normal; font-weight: 600; }
+.store-link { text-align: center; margin: 32px 0 0; }

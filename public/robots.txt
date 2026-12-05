@@ -4,5 +4,6 @@ Disallow: /admin/
 Disallow: /oauth/
 Disallow: /download/
 Disallow: /thank-you
+Disallow: /facebook.xml
 
 Sitemap: https://caringformycaregivers.com/sitemap-index.xml
