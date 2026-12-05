@@ -6,5 +6,10 @@
   "contactEmail": "kristen@caringformycaregivers.com",
   "facebookUrl": "https://www.facebook.com/caringformycaregivers/",
   "youtubeUrl": "https://www.youtube.com/@CaringForMyCaregivers",
-  "instagramUrl": "https://www.instagram.com/kristen_caringformycaregivers/"
+  "instagramUrl": "https://www.instagram.com/kristen_caringformycaregivers/",
+  "promo": {
+    "code": "EARLYHEART",
+    "endsAt": "2026-12-12T07:59:59Z",
+    "note": "Launch sale: 25% off through Friday, Dec 11. Code EARLYHEART is applied at checkout."
+  }
 }

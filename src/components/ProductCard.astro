@@ -19,6 +19,7 @@ const H = `h${headingLevel}`;
     {!compact && p.bullets.length > 0 && <ul>{p.bullets.map((b) => <li>{b}</li>)}</ul>}
     {p.buyUrl ? (
       <p><a class="btn" href={p.buyUrl} rel="noopener">{p.buyLabel}</a></p>
+      <p class="promo-note" hidden></p>
     ) : (
       <p class="meta">Coming very soon. <em>Your heart deserves care, too.</em></p>
     )}

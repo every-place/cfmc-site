@@ -106,5 +106,18 @@ const socials = [
       });
     </script>
     </>)}
+    {site.promo && (
+      <script is:inline define:vars={{ promo: site.promo }}>
+        // Launch sale: until promo.endsAt, pre-fill the promo code on every Stripe buy link and show the note.
+        if (Date.now() < Date.parse(promo.endsAt)) {
+          document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach((a) => {
+            const u = new URL(a.href);
+            u.searchParams.set('prefilled_promo_code', promo.code);
+            a.href = u.toString();
+          });
+          document.querySelectorAll('.promo-note').forEach((el) => { el.textContent = promo.note; el.hidden = false; });
+        }
+      </script>
+    )}
   </body>
 </html>

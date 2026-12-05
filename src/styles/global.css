@@ -182,3 +182,4 @@ h1 .script, h2 .script { font-size: 1.35em; }
 /* About page */
 .about .pullquote { font-family: var(--serif); font-size: 1.3rem; font-style: italic; color: var(--burgundy); border-left: 4px solid var(--rose); padding-left: 18px; margin: 1.5em 0; }
 .about .signoff { font-family: var(--serif); color: var(--plum); margin-top: 2em; }
+.promo-note { margin-top: -.25rem; padding: .5rem .85rem; border-radius: 10px; border-left: 4px solid var(--burgundy); background: var(--cream); color: var(--plum); font-weight: 600; font-size: .95rem; }
