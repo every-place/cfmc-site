@@ -1,0 +1,75 @@
+---
+// "Join Caring for My Caregivers" sign-up box. Feeds the Zoho Campaigns "Newsletter" list.
+// Built from Zoho's HTML embed code (form sf3z5791...), restyled to match the site.
+// Zoho's script finds the form by these exact ids, so only ONE JoinBox per page.
+// Keep the ids, names and hidden inputs below as they are.
+const SF = 'sf3z579199ee5e7dea9ca870eaed041c56a958bf68ba161876f368c6e036c02f466b';
+---
+<section class="join" aria-labelledby="join-heading">
+  <div class="join-inner">
+    <p class="eyebrow">You're not alone</p>
+    <h2 id="join-heading">Join our caregiver family</h2>
+    <p class="join-lead">Get Kristen's encouragement, practical tips, new resources, and gentle reminders to care for yourself too. Free, and you can unsubscribe anytime.</p>
+
+    <div {...{ name: 'signupFormContainer' }}>
+      <input type="hidden" id="signupTmplName" value="quick_form_23" />
+      <input type="hidden" value="0" id="recapThemeOptin" />
+      <input type="hidden" id="orgNameFull" value="Caring for My Caregivers" />
+      <div id={SF} data-type="signupform">
+        <div id="customForm">
+          <div {...{ name: 'SIGNUP_BODY' }}>
+            <div id="SIGNUP_HEADING" hidden>Join Caring for My Caregivers</div>
+            <div style="position:relative;">
+              <div id="Zc_SignupSuccess" class="join-success" style="display:none">
+                <span id="signupSuccessMsg">Thank you for joining! Please check your email to confirm.</span>
+              </div>
+            </div>
+            <form method="POST" id="zcampaignOptinForm" class="join-form" action="https://zgnp-zngp.maillist-manage.com/weboptin.zc" target="_zcSignup">
+              <div id="errorMsgDiv" class="join-error" style="display:none">Please check the marked field below.</div>
+              <label class="join-field">
+                <span>First name</span>
+                <input type="text" name="FIRSTNAME" id="EMBED_FORM_NAME_LABEL" placeholder="First name" autocomplete="given-name" {...{ changeitem: 'SIGNUP_FORM_FIELD' }} />
+              </label>
+              <label class="join-field">
+                <span>Email</span>
+                <input type="email" name="CONTACT_EMAIL" id="EMBED_FORM_EMAIL_LABEL" placeholder="you@example.com" autocomplete="email" required {...{ changeitem: 'SIGNUP_FORM_FIELD' }} />
+              </label>
+              <input type="button" class="btn" name="SIGNUP_SUBMIT_BUTTON" id="zcWebOptin" value="Join Caring for My Caregivers" />
+              <input type="hidden" id="fieldBorder" value="" />
+              <input type="hidden" id="submitType" name="submitType" value="optinCustomView" />
+              <input type="hidden" id="emailReportId" name="emailReportId" value="" />
+              <input type="hidden" id="formType" name="formType" value="QuickForm" />
+              <input type="hidden" name="zx" id="cmpZuid" value="12dfa76c5" />
+              <input type="hidden" name="zcvers" value="3.0" />
+              <input type="hidden" name="oldListIds" id="allCheckedListIds" value="" />
+              <input type="hidden" id="mode" name="mode" value="OptinCreateView" />
+              <input type="hidden" id="zcld" name="zcld" value="117c781e41e625088" />
+              <input type="hidden" id="zctd" name="zctd" value="" />
+              <input type="hidden" id="document_domain" value="" />
+              <input type="hidden" id="zc_Url" value="zgnp-zngp.maillist-manage.com" />
+              <input type="hidden" id="new_optin_response_in" value="0" />
+              <input type="hidden" id="duplicate_optin_response_in" value="0" />
+              <input type="hidden" name="zc_trackCode" id="zc_trackCode" value="ZCFORMVIEW" />
+              <input type="hidden" id="zc_formIx" name="zc_formIx" value="3z579199ee5e7dea9ca870eaed041c56a958bf68ba161876f368c6e036c02f466b" />
+              <input type="hidden" id="viewFrom" value="URL_ACTION" />
+              <span style="display:none" id="dt_CONTACT_EMAIL">1,true,6,Contact Email,2</span>
+              <span style="display:none" id="dt_FIRSTNAME">1,false,1,First Name,2</span>
+              <span style="display:none" id="dt_LASTNAME">1,false,1,Last Name,2</span>
+            </form>
+          </div>
+        </div>
+      </div>
+      <input type="hidden" id="signupFormType" value="QuickForm_Vertical" />
+      <div id="zcOptinOverLay" style="display:none;position:fixed;inset:0;background:#000;opacity:.5;z-index:100"></div>
+      <div id="zcOptinSuccessPopup" class="join-popup" style="display:none">
+        <span id="closeSuccess" class="join-popup-close" role="button" aria-label="Close">&times;</span>
+        <div id="zcOptinSuccessPanel"></div>
+      </div>
+    </div>
+    <p class="join-meta">We'll never share your email.</p>
+  </div>
+</section>
+<script is:inline>
+  function runOnFormSubmit_sf3z579199ee5e7dea9ca870eaed041c56a958bf68ba161876f368c6e036c02f466b(th) {}
+</script>
+<script is:inline async src="https://ma.zoho.com/js/optin.min.js" onload="setupSF('sf3z579199ee5e7dea9ca870eaed041c56a958bf68ba161876f368c6e036c02f466b','ZCFORMVIEW',false,'light',false,'undefined')"></script>

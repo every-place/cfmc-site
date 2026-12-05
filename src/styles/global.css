@@ -183,3 +183,21 @@ h1 .script, h2 .script { font-size: 1.35em; }
 .about .pullquote { font-family: var(--serif); font-size: 1.3rem; font-style: italic; color: var(--burgundy); border-left: 4px solid var(--rose); padding-left: 18px; margin: 1.5em 0; }
 .about .signoff { font-family: var(--serif); color: var(--plum); margin-top: 2em; }
 .promo-note { margin-top: -.25rem; padding: .5rem .85rem; border-radius: 10px; border-left: 4px solid var(--burgundy); background: var(--cream); color: var(--plum); font-weight: 600; font-size: .95rem; }
+
+/* "Join Caring for My Caregivers" sign-up box (src/components/JoinBox.astro) */
+.join { padding: 56px 16px; background: var(--lavender-soft); border-top: 1px solid var(--line); }
+.join-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+.join h2 { margin: .2rem 0 .6rem; }
+.join-lead { margin: 0 auto 1.4rem; }
+.join-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: left; }
+.join-field { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; color: var(--muted); font-weight: 600; }
+.join-field input { font: inherit; font-weight: 400; color: var(--text); padding: .75rem 1rem; border: 2px solid var(--line); border-radius: 12px; background: #fff; width: 100%; box-sizing: border-box; }
+.join-field input:focus { outline: none; border-color: var(--burgundy); }
+.join-form #zcWebOptin { grid-column: 1 / -1; justify-self: center; border: 0; cursor: pointer; font: inherit; font-weight: 600; margin-top: 6px; white-space: normal; }
+.join-error { grid-column: 1 / -1; background: #fff0f2; color: #9b1030; border: 1px solid #f3c2cc; padding: 8px 12px; border-radius: 10px; font-size: .9rem; }
+.join-success { position: relative; background: #fff; border: 2px solid var(--lavender); border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; color: var(--plum); font-weight: 600; }
+.join-meta { color: var(--muted); font-size: .85rem; margin: 1rem 0 0; }
+.join-popup { position: fixed; z-index: 9999; left: 50%; top: 15%; transform: translateX(-50%); width: min(520px, calc(100% - 32px)); background: #fff; border-radius: var(--radius); box-shadow: 0 10px 40px rgba(0,0,0,.3); padding: 32px 24px; box-sizing: border-box; }
+.join-popup-close { position: absolute; top: 8px; right: 14px; font-size: 1.6rem; cursor: pointer; color: var(--muted); }
+.coming-soon .join { background: transparent; border-top: 0; padding: 32px 0; }
+@media (max-width: 560px) { .join-form { grid-template-columns: 1fr; } .join { padding: 44px 16px; } }
