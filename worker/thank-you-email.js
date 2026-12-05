@@ -90,14 +90,20 @@ export async function handleStripeWebhook(request, env) {
 // Adds a buyer to the Customers list. Uses the bulk-add call so the buyer is not sent a
 // "confirm your subscription" email (they told us at checkout that we may email them).
 async function addToCustomersList(env, email) {
-  const { ZOHO_CLIENT_ID: id, ZOHO_CLIENT_SECRET: secret, ZOHO_REFRESH_TOKEN: refresh } = env;
+  // Trim: pasted secrets often carry a stray space, newline or quotes.
+  const clean = (v) => (v || '').trim().replace(/^["']|["']$/g, '').trim();
+  const id = clean(env.ZOHO_CLIENT_ID), secret = clean(env.ZOHO_CLIENT_SECRET), refresh = clean(env.ZOHO_REFRESH_TOKEN);
   if (!id || !secret || !refresh) return 'skipped (Zoho secrets missing)';
   const tokenRes = await fetch('https://accounts.zoho.com/oauth/v2/token', {
     method: 'POST',
     body: new URLSearchParams({ refresh_token: refresh, client_id: id, client_secret: secret, grant_type: 'refresh_token' }),
   });
   const token = await tokenRes.json();
-  if (!token.access_token) throw new Error(`token: ${JSON.stringify(token)}`);
+  if (!token.access_token) {
+    // Safe hints only (never the values): a refresh token looks like 1000.<32>.<32> (70 characters).
+    const hint = `refresh token: ${refresh.length} chars, starts "${refresh.slice(0, 5)}", dots ${refresh.split('.').length - 1}; client id: ${id.length} chars, starts "${id.slice(0, 5)}"`;
+    throw new Error(`token: ${JSON.stringify(token)} (${hint})`);
+  }
   const auth = { Authorization: `Zoho-oauthtoken ${token.access_token}` };
   let listKey = env.ZOHO_CUSTOMERS_LIST_KEY;
   if (!listKey) {
