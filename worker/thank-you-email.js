@@ -51,7 +51,7 @@ export async function handleStripeWebhook(request, env) {
   }
 
   if (!letter) return new Response('No email needed', { status: 200 });
-  if (!env.ZEPTOMAIL_TOKEN) return new Response('Email not set up', { status: 503 });
+  if (!env.ZEPTOMAIL_TOKEN) return new Response('Email not set up yet', { status: 200 }); // 200 so Stripe doesn't keep retrying
 
   // Stripe can send the same event more than once; only email once per checkout.
   const marker = `emails-sent/${session.id}`;
