@@ -25,7 +25,10 @@ function toPlainText(md) {
 }
 
 export async function GET(context) {
-  const posts = site.comingSoon ? [] : (await getCollection('blog', ({ data }) => !data.draft))
+  // Only posts dated on/after facebookFeedSince go to Facebook. Older posts (the archive being
+  // backfilled with their original dates) were already on Facebook, so they are skipped.
+  const since = new Date(site.facebookFeedSince || '1970-01-01');
+  const posts = site.comingSoon ? [] : (await getCollection('blog', ({ data }) => !data.draft && data.date >= since))
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
   const abs = (path) => new URL(path, context.site).href;
   return rss({
