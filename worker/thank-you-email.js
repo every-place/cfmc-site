@@ -9,6 +9,10 @@
 // Cloudflare secrets (Worker > Settings > Variables and Secrets):
 //   STRIPE_WEBHOOK_SECRET  the webhook's signing secret (whsec_...) from Stripe
 //   ZEPTOMAIL_TOKEN        ZeptoMail "Send Mail" token (the part after "Zoho-enczapikey ")
+// Adding the buyer to the Zoho Campaigns "Customers" list (skipped until all four are set):
+//   ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET   from the Self Client at api-console.zoho.com
+//   ZOHO_REFRESH_TOKEN                   long-lived token from the Self Client's one-time code
+//   ZOHO_CUSTOMERS_LIST_KEY              the Customers list's key (Campaigns > list > Setup)
 // Optional plain variables:
 //   THANK_YOU_FROM         sender address (default info@caringformycaregivers.com)
 //   THANK_YOU_REPLY_TO     reply-to address (default kristen@caringformycaregivers.com)
@@ -36,7 +40,16 @@ export async function handleStripeWebhook(request, env) {
   const product = productList.find((p) => p.paymentLinkId && p.paymentLinkId === session.payment_link);
   const letter = product && LETTERS[product.slug];
   const to = session.customer_details?.email;
-  if (!paid || !letter || !to) return new Response('No email needed', { status: 200 });
+  if (!paid || !product || !to) return new Response('Nothing to do', { status: 200 });
+
+  // Best effort: a Customers-list problem must never block the thank-you email.
+  try {
+    await addToCustomersList(env, to);
+  } catch (e) {
+    console.log('Zoho Campaigns error', String(e));
+  }
+
+  if (!letter) return new Response('No email needed', { status: 200 });
   if (!env.ZEPTOMAIL_TOKEN) return new Response('Email not set up', { status: 503 });
 
   // Stripe can send the same event more than once; only email once per checkout.
@@ -68,6 +81,24 @@ export async function handleStripeWebhook(request, env) {
   }
   if (env.DOWNLOADS) await env.DOWNLOADS.put(marker, new Date().toISOString());
   return new Response('Sent', { status: 200 });
+}
+
+// Adds a buyer to the Customers list. Uses the bulk-add call so the buyer is not sent a
+// "confirm your subscription" email (they told us at checkout that we may email them).
+async function addToCustomersList(env, email) {
+  const { ZOHO_CLIENT_ID: id, ZOHO_CLIENT_SECRET: secret, ZOHO_REFRESH_TOKEN: refresh, ZOHO_CUSTOMERS_LIST_KEY: listKey } = env;
+  if (!id || !secret || !refresh || !listKey) return;
+  const tokenRes = await fetch('https://accounts.zoho.com/oauth/v2/token', {
+    method: 'POST',
+    body: new URLSearchParams({ refresh_token: refresh, client_id: id, client_secret: secret, grant_type: 'refresh_token' }),
+  });
+  const token = await tokenRes.json();
+  if (!token.access_token) throw new Error(`token: ${JSON.stringify(token)}`);
+  const url = new URL('https://campaigns.zoho.com/api/v1.1/addlistsubscribersinbulk');
+  url.search = new URLSearchParams({ resfmt: 'JSON', listkey: listKey, emailids: email }).toString();
+  const res = await fetch(url, { method: 'POST', headers: { Authorization: `Zoho-oauthtoken ${token.access_token}` } });
+  const out = await res.text();
+  if (!res.ok || /"status"\s*:\s*"error"/.test(out)) throw new Error(`campaigns ${res.status}: ${out}`);
 }
 
 // The letter file's first line is "Subject: ...", then a blank line, then the letter.
