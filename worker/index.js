@@ -1,7 +1,8 @@
 // Cloudflare Worker for caringformycaregivers.com.
 //
 // Almost everything is the static Astro site in ./dist, served by Cloudflare's asset
-// handler. Routes that run code: /download/* (paid PDFs, see downloads.js) and /oauth/*, the "Sign in with GitHub" step
+// handler. Routes that run code: /download/* (paid PDFs, see downloads.js), /stripe/webhook
+// (thank-you email after a purchase, see thank-you-email.js) and /oauth/*, the "Sign in with GitHub" step
 // for the blog editor at /admin (Sveltia CMS). The editor then saves posts straight to
 // the GitHub repo, and every save to main redeploys the site.
 //
@@ -10,6 +11,7 @@
 //   GITHUB_CLIENT_SECRET  from the GitHub OAuth App
 
 import { handleDownload } from './downloads.js';
+import { handleStripeWebhook } from './thank-you-email.js';
 
 const COOKIE = 'cfmc-oauth-state';
 
@@ -25,6 +27,7 @@ export default {
     if (url.pathname === '/oauth/authorize') return authorize(request, env, url);
     if (url.pathname === '/oauth/callback') return callback(request, env, url);
     if (url.pathname.startsWith('/download/')) return handleDownload(request, env, url);
+    if (url.pathname === '/stripe/webhook') return handleStripeWebhook(request, env);
     return env.ASSETS.fetch(request);
   },
 };
