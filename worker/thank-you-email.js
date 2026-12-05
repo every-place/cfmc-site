@@ -44,18 +44,21 @@ export async function handleStripeWebhook(request, env) {
   if (!paid || !product || !to) return new Response('Nothing to do', { status: 200 });
 
   // Best effort: a Customers-list problem must never block the thank-you email.
+  // The result is put in the response, which Stripe shows under the event's delivery details.
+  let zoho = 'Customers list: ';
   try {
-    await addToCustomersList(env, to);
+    zoho += await addToCustomersList(env, to);
   } catch (e) {
+    zoho += `ERROR ${String(e).slice(0, 400)}`;
     console.log('Zoho Campaigns error', String(e));
   }
 
-  if (!letter) return new Response('No email needed', { status: 200 });
-  if (!env.ZEPTOMAIL_TOKEN) return new Response('Email not set up yet', { status: 200 }); // 200 so Stripe doesn't keep retrying
+  if (!letter) return new Response(`No email needed. ${zoho}`, { status: 200 });
+  if (!env.ZEPTOMAIL_TOKEN) return new Response(`Email not set up yet. ${zoho}`, { status: 200 }); // 200 so Stripe doesn't keep retrying
 
   // Stripe can send the same event more than once; only email once per checkout.
   const marker = `emails-sent/${session.id}`;
-  if (env.DOWNLOADS && (await env.DOWNLOADS.head(marker))) return new Response('Already sent', { status: 200 });
+  if (env.DOWNLOADS && (await env.DOWNLOADS.head(marker))) return new Response(`Email already sent. ${zoho}`, { status: 200 });
 
   const downloadUrl = `${SITE}/thank-you?product=${product.slug}&session_id=${session.id}`;
   const { subject, html, text } = buildEmail(letter, product, downloadUrl);
@@ -81,14 +84,14 @@ export async function handleStripeWebhook(request, env) {
     return new Response('Email failed', { status: 502 });
   }
   if (env.DOWNLOADS) await env.DOWNLOADS.put(marker, new Date().toISOString());
-  return new Response('Sent', { status: 200 });
+  return new Response(`Email sent. ${zoho}`, { status: 200 });
 }
 
 // Adds a buyer to the Customers list. Uses the bulk-add call so the buyer is not sent a
 // "confirm your subscription" email (they told us at checkout that we may email them).
 async function addToCustomersList(env, email) {
   const { ZOHO_CLIENT_ID: id, ZOHO_CLIENT_SECRET: secret, ZOHO_REFRESH_TOKEN: refresh } = env;
-  if (!id || !secret || !refresh) return;
+  if (!id || !secret || !refresh) return 'skipped (Zoho secrets missing)';
   const tokenRes = await fetch('https://accounts.zoho.com/oauth/v2/token', {
     method: 'POST',
     body: new URLSearchParams({ refresh_token: refresh, client_id: id, client_secret: secret, grant_type: 'refresh_token' }),
@@ -108,6 +111,7 @@ async function addToCustomersList(env, email) {
   const res = await fetch(url, { method: 'POST', headers: auth });
   const out = await res.text();
   if (!res.ok || /"status"\s*:\s*"error"/.test(out)) throw new Error(`campaigns ${res.status}: ${out}`);
+  return `added (${out.slice(0, 200)})`;
 }
 
 // The letter file's first line is "Subject: ...", then a blank line, then the letter.
