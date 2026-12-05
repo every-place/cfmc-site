@@ -15,7 +15,7 @@ Built with [Astro](https://astro.build) as a static site and hosted on Cloudflar
 | Caregiver Resources | `src/pages/resources.astro` with the list in `src/data/resources.json` |
 | Contact | `src/pages/contact.astro` |
 
-Site-wide settings (contact email, Facebook / YouTube / Instagram links, and `heartJournalUrl`) live in `src/data/site.json`. Links left blank are hidden. Put the shop or Amazon link for The Caregiver's Heart Journal in `heartJournalUrl` and a "Get the Heart Journal" button appears on the home and Coming Soon pages.
+Site-wide settings (contact email, Facebook / YouTube / Instagram links) live in `src/data/site.json`. Links left blank are hidden. Store products (Heart Journal, Dementia Care Cards, ...) live in `src/data/products.json`; see "Selling downloads" below.
 
 **Branding:** colors and fonts come from the official logo (`public/images/logo.webp`) and The Caregiver's Heart Journal: berry/plum, blush pink and lavender, with Playfair Display headings and Great Vibes script accents. Tokens are at the top of `src/styles/global.css`.
 
@@ -23,7 +23,7 @@ Site-wide settings (contact email, Facebook / YouTube / Instagram links, and `he
 
 While `"comingSoon": true` is set in `src/data/site.json`, every page shows only a Coming Soon page (logo, contact email, caregiver support line), search engines are told not to index it, and the sitemap and RSS feed are empty. The blog editor at `/admin` keeps working, so posts can be written before launch. **To launch, change it to `false` and commit.**
 
-## Selling the Heart Journal (paid PDF)
+## Selling downloads (Heart Journal and other paid PDFs)
 
 Buyers pay on a **Stripe Payment Link**. Stripe sends them to `/thank-you?session_id=...`, and the download button there hits `/download/heart-journal`. `worker/downloads.js` asks Stripe whether that checkout was paid, then streams the PDF from the private R2 bucket `cfmc-downloads`. The PDF is never in `public/` or `dist/`. Links work for 60 days after purchase.
 
@@ -33,7 +33,13 @@ One-time setup:
 2. **Stripe Payment Link:** Stripe → **Product catalog** → **Add product** ("The Caregiver's Heart Journal", one-time price). Then **Payment Links** → **New** → that product → **After payment** tab → **Don't show confirmation page** → redirect to `https://caringformycaregivers.com/thank-you?session_id={CHECKOUT_SESSION_ID}`. Create it and copy the link (`https://buy.stripe.com/...`) and its id (`plink_...`).
 3. **Stripe key:** Stripe → **Developers** → **API keys** → **Create restricted key** → give it **Checkout Sessions: Read** only → copy it (`rk_live_...`).
 4. **Cloudflare secrets:** Workers & Pages → `cfmc-site` → **Settings** → **Variables and Secrets** → **Add**, type **Secret**: `STRIPE_SECRET_KEY` = the restricted key, and `HEART_JOURNAL_PAYMENT_LINK` = the `plink_...` id.
-5. **Button:** put the `https://buy.stripe.com/...` link in `heartJournalUrl` in `src/data/site.json`. "Get the Heart Journal" buttons appear on the home and Coming Soon pages.
+5. **Button:** put the `https://buy.stripe.com/...` link in that product's `buyUrl` in `src/data/products.json`, and its `plink_...` id in `paymentLinkId`. The buy button appears on the Store page (and the Coming Soon page).
+
+### Adding another product to the Store
+1. Add an entry to `src/data/products.json` (copy an existing one): `slug`, text, `image` (put the cover in `public/images/store/`), `file` (its name in the R2 bucket), leave `buyUrl` empty until ready.
+2. Upload the PDF to the R2 bucket `cfmc-downloads` with that `file` name.
+3. Make a Stripe Payment Link whose "after payment" redirect is `https://caringformycaregivers.com/thank-you?product=<slug>&session_id={CHECKOUT_SESSION_ID}`.
+4. Fill in `buyUrl` and `paymentLinkId`. With more than one product on sale, every product needs its `paymentLinkId`, otherwise its download is refused (so one receipt can't unlock another product).
 
 To replace the PDF later, upload a new `heart-journal.pdf` to the bucket. No code change is needed.
 

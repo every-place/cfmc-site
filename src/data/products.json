@@ -1,0 +1,45 @@
+[
+  {
+    "slug": "heart-journal",
+    "name": "The Caregiver's Heart Journal",
+    "subtitle": "A 30-Day Guided Journal for Rest, Reflection, and Renewal",
+    "description": "A gentle 30-day journey that gives you a quiet place to pause, breathe, and reconnect with yourself. You don't have to have all the answers, and you don't have to be strong every day.",
+    "bullets": [
+      "Thoughtful reflection questions and compassionate daily prompts",
+      "Simple self-care inspiration for the hard days",
+      "A resource page with helpful contacts and support",
+      "Skip a day or start over any time. There's no falling behind."
+    ],
+    "format": "Instant PDF download, 87 pages, printable",
+    "image": "/images/heart-journal-cover.webp",
+    "imageWidth": 900,
+    "imageHeight": 1165,
+    "imageAlt": "Cover of The Caregiver's Heart Journal: a 30-Day Guided Journal for Rest, Reflection, and Renewal, by Kristen Dean",
+    "buyUrl": "https://buy.stripe.com/7sY9ATgFHdf30EX95Q6c000",
+    "buyLabel": "Get the Heart Journal",
+    "file": "heart-journal.pdf",
+    "downloadName": "The-Caregivers-Heart-Journal.pdf",
+    "paymentLinkEnv": "HEART_JOURNAL_PAYMENT_LINK",
+    "disclaimer": "This journal is for personal reflection and emotional support. It is not a substitute for professional medical or mental-health advice.",
+    "paymentLinkId": "plink_1UisFAGzW6mclEERZX3FwKF1"
+  },
+  {
+    "slug": "dementia-care-cards",
+    "name": "Dementia Care Cards",
+    "subtitle": "Quick, compassionate tips for everyday caregiving moments",
+    "description": "Printable cards from Kristen Dean with practical ideas for caring for a loved one with dementia or Alzheimer's. Keep them on the fridge, in your bag, or share them with family helpers.",
+    "bullets": [],
+    "format": "Instant PDF download, printable",
+    "image": "",
+    "imageWidth": 900,
+    "imageHeight": 1165,
+    "imageAlt": "Dementia Care Cards by Kristen Dean",
+    "buyUrl": "",
+    "buyLabel": "Get the Care Cards",
+    "file": "dementia-care-cards.pdf",
+    "downloadName": "Dementia-Care-Cards.pdf",
+    "paymentLinkEnv": "DEMENTIA_CARE_CARDS_PAYMENT_LINK",
+    "disclaimer": "These cards share general caregiving ideas. They are not a substitute for advice from your loved one's doctor or care team.",
+    "paymentLinkId": "plink_1Uj9GyGzW6mclEERgsPAgdDQ"
+  }
+]
