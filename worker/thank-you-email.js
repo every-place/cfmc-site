@@ -12,7 +12,8 @@
 // Adding the buyer to the Zoho Campaigns "Customers" list (skipped until all four are set):
 //   ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET   from the Self Client at api-console.zoho.com
 //   ZOHO_REFRESH_TOKEN                   long-lived token from the Self Client's one-time code
-//   ZOHO_CUSTOMERS_LIST_KEY              the Customers list's key (Campaigns > list > Setup)
+//   ZOHO_CUSTOMERS_LIST_KEY              optional: the list's key. If missing, we look up the
+//                                        list named "Customers" (needs scope ZohoCampaigns.contact.READ)
 // Optional plain variables:
 //   THANK_YOU_FROM         sender address (default info@caringformycaregivers.com)
 //   THANK_YOU_REPLY_TO     reply-to address (default kristen@caringformycaregivers.com)
@@ -86,17 +87,25 @@ export async function handleStripeWebhook(request, env) {
 // Adds a buyer to the Customers list. Uses the bulk-add call so the buyer is not sent a
 // "confirm your subscription" email (they told us at checkout that we may email them).
 async function addToCustomersList(env, email) {
-  const { ZOHO_CLIENT_ID: id, ZOHO_CLIENT_SECRET: secret, ZOHO_REFRESH_TOKEN: refresh, ZOHO_CUSTOMERS_LIST_KEY: listKey } = env;
-  if (!id || !secret || !refresh || !listKey) return;
+  const { ZOHO_CLIENT_ID: id, ZOHO_CLIENT_SECRET: secret, ZOHO_REFRESH_TOKEN: refresh } = env;
+  if (!id || !secret || !refresh) return;
   const tokenRes = await fetch('https://accounts.zoho.com/oauth/v2/token', {
     method: 'POST',
     body: new URLSearchParams({ refresh_token: refresh, client_id: id, client_secret: secret, grant_type: 'refresh_token' }),
   });
   const token = await tokenRes.json();
   if (!token.access_token) throw new Error(`token: ${JSON.stringify(token)}`);
+  const auth = { Authorization: `Zoho-oauthtoken ${token.access_token}` };
+  let listKey = env.ZOHO_CUSTOMERS_LIST_KEY;
+  if (!listKey) {
+    const lists = await (await fetch('https://campaigns.zoho.com/api/v1.1/getmailinglists?resfmt=JSON&range=100', { headers: auth })).json();
+    const found = (lists.list_of_details || []).find((l) => (l.listname || '').trim().toLowerCase() === 'customers');
+    if (!found) throw new Error(`no "Customers" list: ${JSON.stringify(lists).slice(0, 300)}`);
+    listKey = found.listkey;
+  }
   const url = new URL('https://campaigns.zoho.com/api/v1.1/addlistsubscribersinbulk');
   url.search = new URLSearchParams({ resfmt: 'JSON', listkey: listKey, emailids: email }).toString();
-  const res = await fetch(url, { method: 'POST', headers: { Authorization: `Zoho-oauthtoken ${token.access_token}` } });
+  const res = await fetch(url, { method: 'POST', headers: auth });
   const out = await res.text();
   if (!res.ok || /"status"\s*:\s*"error"/.test(out)) throw new Error(`campaigns ${res.status}: ${out}`);
 }
