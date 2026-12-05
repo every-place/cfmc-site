@@ -25,21 +25,27 @@
   },
   {
     "slug": "dementia-care-cards",
-    "name": "Dementia Care Cards",
-    "subtitle": "Quick, compassionate tips for everyday caregiving moments",
-    "description": "Printable cards from Kristen Dean with practical ideas for caring for a loved one with dementia or Alzheimer's. Keep them on the fridge, in your bag, or share them with family helpers.",
-    "bullets": [],
-    "format": "Instant PDF download, printable",
-    "image": "",
+    "name": "What Do I Say? Dementia Care Cards",
+    "subtitle": "Gentle words for difficult moments",
+    "description": "A compassionate conversation guide for caregivers. When your loved one is confused, upset, or asking hard questions, these printable cards offer gentle, ready-to-use words to help them feel safe, heard, and cared for.",
+    "bullets": [
+      "50 dementia conversation cards with 100 suggested responses",
+      "8 bonus caregiver encouragement cards",
+      "4 personalized cards and a quick-reference reminder",
+      "A categorized directory and \"What to Say Instead\" guide",
+      "Caregiver resources and printing instructions"
+    ],
+    "format": "Instant PDF download, 31 pages, print at home",
+    "image": "/images/store/dementia-care-cards-cover.webp",
     "imageWidth": 900,
-    "imageHeight": 1165,
-    "imageAlt": "Dementia Care Cards by Kristen Dean",
-    "buyUrl": "",
+    "imageHeight": 874,
+    "imageAlt": "What Do I Say? Dementia Care Cards: Gentle words for difficult moments, by Kristen Dean",
+    "buyUrl": "https://buy.stripe.com/6oU7sL0GJ4Ix5Zhfue6c001",
     "buyLabel": "Get the Care Cards",
     "file": "dementia-care-cards.pdf",
     "downloadName": "Dementia-Care-Cards.pdf",
     "paymentLinkEnv": "DEMENTIA_CARE_CARDS_PAYMENT_LINK",
-    "disclaimer": "These cards share general caregiving ideas. They are not a substitute for advice from your loved one's doctor or care team.",
+    "disclaimer": "This educational resource does not replace medical advice, diagnosis, treatment, or an individualized care plan.",
     "paymentLinkId": "plink_1Uj9GyGzW6mclEERgsPAgdDQ"
   }
 ]

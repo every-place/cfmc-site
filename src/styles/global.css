@@ -178,3 +178,7 @@ h1 .script, h2 .script { font-size: 1.35em; }
 .intro .signoff { font-family: var(--serif); font-style: italic; color: var(--burgundy); }
 .intro .signoff span { font-style: normal; font-weight: 600; }
 .store-link { text-align: center; margin: 32px 0 0; }
+
+/* About page */
+.about .pullquote { font-family: var(--serif); font-size: 1.3rem; font-style: italic; color: var(--burgundy); border-left: 4px solid var(--rose); padding-left: 18px; margin: 1.5em 0; }
+.about .signoff { font-family: var(--serif); color: var(--plum); margin-top: 2em; }

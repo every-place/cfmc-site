@@ -32,7 +32,7 @@ import { products } from '../data/products';
           <li>Bookmark this page. The download link works for 60 days if you need it again on another device.</li>
           <li>It's for your personal use. Please send friends here to get their own copy.</li>
         </ul>
-        {products.map((p, i) => p.disclaimer && <p class="meta thanks-product" data-slug={p.slug} hidden={i !== 0}>{p.disclaimer} If you are in crisis, call or text 988 (US).</p>)}
+        {products.map((p, i) => p.disclaimer && <p class="meta thanks-product" data-slug={p.slug} hidden={i !== 0}>{p.disclaimer} If you are in crisis or having thoughts of suicide, call or text the 988 Suicide &amp; Crisis Lifeline (U.S.).</p>)}
         <p>Questions? Email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
       </div>
       <p style="margin-top:28px"><em>Your heart deserves care, too.</em> &#9829; Kristen</p>
