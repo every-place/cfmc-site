@@ -15,8 +15,9 @@
 
 import productList from '../src/data/products.json';
 import heartJournalLetter from './emails/heart-journal.txt';
+import careCardsLetter from './emails/dementia-care-cards.txt';
 
-const LETTERS = { 'heart-journal': heartJournalLetter };
+const LETTERS = { 'heart-journal': heartJournalLetter, 'dementia-care-cards': careCardsLetter };
 const SITE = 'https://caringformycaregivers.com';
 
 export async function handleStripeWebhook(request, env) {
