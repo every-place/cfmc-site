@@ -28,8 +28,6 @@ export default {
     if (url.pathname === '/oauth/callback') return callback(request, env, url);
     if (url.pathname.startsWith('/download/')) return handleDownload(request, env, url);
     if (url.pathname === '/stripe/webhook') return handleStripeWebhook(request, env);
-    // Friendly sign-up address for posts and videos -> the Zoho Campaigns sign-up form.
-    if (url.pathname === '/join' || url.pathname === '/join/') return Response.redirect('https://zc.vg/Ci6mm', 302);
     return env.ASSETS.fetch(request);
   },
 };

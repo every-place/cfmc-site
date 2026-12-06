@@ -6,8 +6,8 @@ import JoinBox from '../components/JoinBox.astro';
 import { products } from '../data/products';
 
 // alwaysShow: render this page even while Coming Soon is on (e.g. the purchase thank-you page).
-interface Props { title?: string; description?: string; image?: string; alwaysShow?: boolean; noindex?: boolean }
-const { title, description = site.tagline, image = '/images/og.jpg', alwaysShow = false, noindex = false } = Astro.props;
+interface Props { title?: string; description?: string; image?: string; alwaysShow?: boolean; noindex?: boolean; hideJoin?: boolean }
+const { title, description = site.tagline, image = '/images/og.jpg', alwaysShow = false, noindex = false, hideJoin = false } = Astro.props;
 const comingSoon = site.comingSoon && !alwaysShow;
 const fullTitle = title ? `${title} | ${site.name}` : site.name;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -84,7 +84,7 @@ const socials = [
     </header>
     <main id="main">
       <slot />
-      <JoinBox />
+      {!hideJoin && <JoinBox />}
     </main>
     <footer class="site-footer">
       <div class="container">

@@ -1,0 +1,16 @@
+---
+// caringformycaregivers.com/join: the address to share on Facebook, Instagram, bios and videos.
+// Shows the same "Join Caring for My Caregivers" box as the bottom of every page, on its own.
+import Base from '../layouts/Base.astro';
+import JoinBox from '../components/JoinBox.astro';
+---
+<Base title="Join Caring for My Caregivers" description="Join our caregiver family and get Kristen's free Caregiver Reset Workbook, plus encouragement, practical tips, and new resources." hideJoin>
+  <div class="join-page">
+    <JoinBox />
+  </div>
+  <section class="section">
+    <div class="container narrow" style="text-align:center">
+      <p>Looking for something else? <a href="/">Visit the home page</a>, <a href="/store">see the Store</a>, or <a href="/resources">find caregiver resources</a>.</p>
+    </div>
+  </section>
+</Base>

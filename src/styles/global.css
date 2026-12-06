@@ -205,3 +205,4 @@ h1 .script, h2 .script { font-size: 1.35em; }
 .join-gift img { width: 150px; height: auto; border-radius: 8px; box-shadow: 0 10px 30px rgba(90,10,51,.2); transform: rotate(-3deg); }
 .join-gift .join-lead { margin: 0; }
 @media (max-width: 560px) { .join-gift { grid-template-columns: 1fr; text-align: center; justify-items: center; } .join-gift img { width: 130px; } }
+.join-page .join { border-top: 0; padding-top: 64px; padding-bottom: 64px; }
