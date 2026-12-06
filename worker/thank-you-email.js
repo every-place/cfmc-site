@@ -94,11 +94,12 @@ async function addToCustomersList(env, email) {
   const clean = (v) => (v || '').trim().replace(/^["']|["']$/g, '').trim();
   const id = clean(env.ZOHO_CLIENT_ID), secret = clean(env.ZOHO_CLIENT_SECRET), refresh = clean(env.ZOHO_REFRESH_TOKEN);
   if (!id || !secret || !refresh) return 'skipped (Zoho secrets missing)';
-  const tokenRes = await fetch('https://accounts.zoho.com/oauth/v2/token', {
-    method: 'POST',
-    body: new URLSearchParams({ refresh_token: refresh, client_id: id, client_secret: secret, grant_type: 'refresh_token' }),
-  });
-  const token = await tokenRes.json();
+  const params = new URLSearchParams({ refresh_token: refresh, client_id: id, client_secret: secret, grant_type: 'refresh_token' });
+  // Zoho documents these as query parameters; try that first, then a form body.
+  let token = await (await fetch(`https://accounts.zoho.com/oauth/v2/token?${params}`, { method: 'POST' })).json();
+  if (!token.access_token) {
+    token = await (await fetch('https://accounts.zoho.com/oauth/v2/token', { method: 'POST', body: params })).json();
+  }
   if (!token.access_token) {
     // Safe hints only (never the values): a refresh token looks like 1000.<32>.<32> (70 characters).
     const hint = `refresh token: ${refresh.length} chars, starts "${refresh.slice(0, 5)}", dots ${refresh.split('.').length - 1}; client id: ${id.length} chars, starts "${id.slice(0, 5)}"`;
