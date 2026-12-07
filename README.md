@@ -86,6 +86,18 @@ To test locally, put the same two values in a `.dev.vars` file (git-ignored), ru
 { "location": "Texas: Dallas area", "name": "Example Support Group", "url": "https://example.org", "phone": "555-555-5555", "description": "Meets the first Tuesday of each month." }
 ```
 
+## Business dashboard (/admin/stats)
+
+A private page with website visitors (Cloudflare Web Analytics), Stripe sales and Zoho Campaigns list sizes, fetched live each time it opens (see `worker/dashboard.js`). Pick "Last 7 days" or "Last 30 days" at the top. Each source shows a setup note until it is connected.
+
+Setup (Workers & Pages → `cfmc-site` → **Settings** → **Variables and Secrets**):
+
+1. `DASHBOARD_PASSWORD` (Secret): the page's password. The browser asks for a user name and password; any user name works.
+2. Turn on **Analytics & Logs → Web Analytics** for caringformycaregivers.com (automatic setup).
+3. `CF_ACCOUNT_ID`: the Account ID shown on the Cloudflare account home page (right side).
+4. `CF_ANALYTICS_TOKEN` (Secret): My Profile → API Tokens → Create Token → Custom token, permission **Account → Account Analytics → Read**, for this account only.
+5. Sales use the existing `STRIPE_SECRET_KEY`. Email lists use the existing Zoho secrets once the Zoho sign-in works.
+
 ## Run locally
 
 ```sh
