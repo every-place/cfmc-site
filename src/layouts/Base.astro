@@ -61,7 +61,7 @@ const socials = [
         {site.contactEmail && (
           <p><a class="btn" href={`mailto:${site.contactEmail}`}>Email {site.contactEmail}</a></p>
         )}
-        <section class="journal">{products.filter((p) => p.buyUrl || p.slug === 'heart-journal').map((p) => <ProductCard product={p} compact headingLevel={2} />)}</section>
+        <section class="journal">{products.filter((p) => p.buyUrl).map((p) => <ProductCard product={p} compact headingLevel={2} />)}</section>
         <JoinBox />
         <div class="note">
           <p><strong>Caregiver, if you're struggling, you don't have to carry it alone.</strong> In the U.S., call or text the <a href="https://988lifeline.org" rel="noopener"><strong>988 Suicide &amp; Crisis Lifeline</strong></a> any time, or call the Alzheimer's Association 24/7 Helpline at <strong style="white-space:nowrap">1-800-272-3900</strong>.</p>
