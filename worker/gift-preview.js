@@ -29,6 +29,8 @@ export async function handleGiftPage(request, env, url) {
 
   const title = `${OCCASIONS[occasion]}${to ? `, ${to}` : ''}! A gift for you`;
   const description = `${from ? `${from} sent you` : "You've been sent"} ${product ? `"${product.name}" by Kristen Dean` : 'a gift'} from Caring for My Caregivers. Tap to open your gift.`;
+  const pageUrl = new URL(url);
+  pageUrl.protocol = 'https:';
   const image = `https://${url.host}/images/gift/og-${occasion}.jpg`;
 
   const set = (value) => ({ element(el) { el.setAttribute('content', value); } });
@@ -38,9 +40,13 @@ export async function handleGiftPage(request, env, url) {
     .on('meta[property="og:description"]', set(description))
     .on('meta[name="description"]', set(description))
     .on('meta[property="og:image"]', set(image))
+    // Facebook follows the canonical link and og:url. Point both at this exact gift link,
+    // or it reads /gift/ without the names and shows a generic preview.
+    .on('link[rel="canonical"]', { element(el) { el.setAttribute('href', pageUrl.toString()); } })
     .on('head', {
       element(el) {
         el.append(
+          `<meta property="og:url" content="${escapeAttr(pageUrl.toString())}">` +
           `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">` +
           `<meta property="og:image:alt" content="${OCCASIONS[occasion]}: a gift from Caring for My Caregivers">` +
           `<meta name="twitter:card" content="summary_large_image">`,
@@ -52,4 +58,8 @@ export async function handleGiftPage(request, env, url) {
   const headers = new Headers(out.headers);
   headers.set('Cache-Control', 'no-store');
   return new Response(out.body, { status: out.status, headers });
+}
+
+function escapeAttr(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
