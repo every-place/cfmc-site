@@ -198,7 +198,7 @@ const thinking3 = svg(
 
 export type Occasion = 'christmas' | 'birthday' | 'justbecause' | 'thinking';
 export const themes: Record<Occasion, { label: string; art: string[]; pick: number }> = {
-  christmas: { label: 'Merry Christmas', art: [christmas1, christmas2, christmas3], pick: 1 },
+  christmas: { label: 'Merry Christmas', art: [christmas1, christmas2, christmas3], pick: 1 }, // chosen by Aaron + Kristen 2026-12-14
   birthday: { label: 'Happy Birthday', art: [birthday1, birthday2, birthday3], pick: 1 },
   justbecause: { label: 'Just Because', art: [just1, just2, just3], pick: 1 },
   thinking: { label: 'Thinking of You', art: [thinking1, thinking2, thinking3], pick: 1 },
