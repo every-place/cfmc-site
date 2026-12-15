@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
-import HeartJournal from '../components/HeartJournal.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { products } from '../data/products';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
@@ -49,16 +50,16 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
         <div class="pillar">
           <span class="heart" aria-hidden="true">&#9829;</span>
           <h3>Empower</h3>
-          <p>Practical tips, activity ideas, and tools like the Heart Journal to help you care for your loved one, and for yourself.</p>
-          <a class="more" href="#heart-journal">The Heart Journal &rarr;</a>
+          <p>Practical tips, activity ideas, and tools like the Dementia Care Cards to help you care for your loved one, and for yourself.</p>
+          <a class="more" href="/store">Visit the Store &rarr;</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section journal" id="heart-journal">
+  <section class="section journal" id="store">
     <div class="container">
-      <HeartJournal />
+      {products.map((p) => <ProductCard product={p} />)}
       <p class="store-link"><a class="more" href="/store">See everything in the Store &rarr;</a></p>
     </div>
   </section>

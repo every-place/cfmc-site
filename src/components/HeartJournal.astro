@@ -1,9 +1,0 @@
----
-// "The Caregiver's Heart Journal" feature. Its details and buy link live in src/data/products.json.
-import ProductCard from './ProductCard.astro';
-import { getProduct } from '../data/products';
-interface Props { compact?: boolean }
-const { compact = false } = Astro.props;
-const journal = getProduct('heart-journal')!;
----
-<ProductCard product={journal} compact={compact} />

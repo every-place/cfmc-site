@@ -20,7 +20,7 @@ Here's what you'll find here:
 
 - **Encouragement and practical tips** for the everyday moments of caregiving, right here on the blog.
 - **[Caregiver resources](/resources)**, from national helplines to support near you. Many caregivers don't know these exist.
-- **[The Store](/store)**, with resources I created for you, like *The Caregiver's Heart Journal* and the *What Do I Say? Dementia Care Cards*.
+- **[The Store](/store)**, with resources I created for you, like the *What Do I Say? Dementia Care Cards*.
 - **Grandma Rose & Lily**, gentle stories that help families talk with children about memory loss. You can [watch them on YouTube](https://www.youtube.com/@CaringForMyCaregivers/shorts) while the book is being finished.
 - **A free gift**: join our caregiver family below and I'll send you *The Caregiver Reset Workbook*, with printable pages to help you rest, reflect, and recharge.
 
