@@ -4,6 +4,9 @@ import type { Product } from '../data/products';
 interface Props { product: Product; compact?: boolean; headingLevel?: 2 | 3 }
 const { product: p, compact = false, headingLevel = 2 } = Astro.props;
 const H = `h${headingLevel}`;
+// description: one paragraph, or a list of paragraphs (compact cards show only the first).
+const paras: string[] = Array.isArray(p.description) ? p.description : [p.description];
+const closing: string[] = ('closing' in p && Array.isArray(p.closing)) ? p.closing : [];
 ---
 <div class="split product">
   {p.image ? (
@@ -15,8 +18,9 @@ const H = `h${headingLevel}`;
     <p class="eyebrow">{p.buyUrl ? 'Now available' : 'Coming soon'}</p>
     <H>{p.name}</H>
     {p.subtitle && <p><em>{p.subtitle}</em>, by Kristen Dean.</p>}
-    <p>{p.description}</p>
+    {(compact ? paras.slice(0, 1) : paras).map((t) => <p>{t}</p>)}
     {!compact && p.bullets.length > 0 && <ul>{p.bullets.map((b) => <li>{b}</li>)}</ul>}
+    {!compact && closing.map((t) => <p set:html={t} />)}
     {p.buyUrl ? (
       <p><a class="btn" href={p.buyUrl} rel="noopener">{p.buyLabel}</a></p>
       <p class="promo-note" hidden></p>

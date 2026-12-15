@@ -22,8 +22,9 @@ import productList from '../src/data/products.json';
 import { getZohoAccessToken, getCampaignsLists } from './zoho.js';
 import heartJournalLetter from './emails/heart-journal.txt';
 import careCardsLetter from './emails/dementia-care-cards.txt';
+import beyondTheCareLetter from './emails/beyond-the-care.txt';
 
-const LETTERS = { 'heart-journal': heartJournalLetter, 'dementia-care-cards': careCardsLetter };
+const LETTERS = { 'heart-journal': heartJournalLetter, 'dementia-care-cards': careCardsLetter, 'beyond-the-care': beyondTheCareLetter };
 const SITE = 'https://caringformycaregivers.com';
 
 export async function handleStripeWebhook(request, env) {

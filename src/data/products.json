@@ -25,6 +25,36 @@
     "paymentLinkId": "plink_1UisFAGzW6mclEERZX3FwKF1"
   },
   {
+    "slug": "beyond-the-care",
+    "name": "Beyond the Care, There Is You",
+    "subtitle": "30 Days of Rediscovering Yourself While Caring for Someone You Love",
+    "description": [
+      "When someone you love depends on you, it’s easy to become so focused on their needs that you slowly lose sight of your own. I know because I’ve lived it.",
+      "Inspired by my journey caring for my Grandma Jessie, this compassionate guided workbook offers 30 days of heartfelt encouragement, reflection questions and activities to help you:"
+    ],
+    "bullets": [
+      "Recognize the emotional and physical weight you’ve been carrying.",
+      "Release guilt and unrealistic expectations.",
+      "Reclaim the parts of yourself you’ve set aside.",
+      "Reconnect with your needs, hopes, dreams and identity."
+    ],
+    "closing": [
+      "It isn’t another responsibility to add to your day. It’s an invitation to make room for yourself. Because beyond the care, there is you—and you are someone worth caring for, too."
+    ],
+    "format": "Instant PDF download, 99 pages, printable",
+    "image": "/images/store/beyond-the-care-cover.webp",
+    "imageWidth": 900,
+    "imageHeight": 1165,
+    "imageAlt": "Cover of Beyond the Care, There Is You: 30 Days of Rediscovering Yourself While Caring for Someone You Love, by Kristen Dean",
+    "buyUrl": "https://buy.stripe.com/cNieVd4WZ6QF0EXeqa6c002",
+    "buyLabel": "Get Beyond the Care",
+    "file": "beyond-the-care.pdf",
+    "downloadName": "Beyond-the-Care-There-Is-You.pdf",
+    "paymentLinkEnv": "BEYOND_THE_CARE_PAYMENT_LINK",
+    "disclaimer": "This book offers reflective support. It is not a substitute for professional medical or mental-health advice.",
+    "paymentLinkId": "plink_1UmnFSGzW6mclEERzVVZ0h3r"
+  },
+  {
     "slug": "dementia-care-cards",
     "name": "What Do I Say? Dementia Care Cards",
     "subtitle": "Gentle words for difficult moments",
