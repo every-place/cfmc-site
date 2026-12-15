@@ -16,7 +16,7 @@ import { themes } from '../data/gift-art';
 // Headline per occasion (the first is the default), and its corner artwork.
 const occasions = Object.fromEntries(Object.entries(themes).map(([k, t]) => [k, t.label]));
 const artList = Object.entries(themes).flatMap(([k, t]) => t.art.map((a, i) => [`${k}-${i + 1}`, a]));
-const picks = Object.fromEntries(Object.entries(themes).map(([k, t]) => [k, t.pick]));
+const picks = Object.fromEntries(Object.entries(themes).map(([k, t]) => [k, Array.isArray(t.pick) ? t.pick : [t.pick, t.pick]]));
 ---
 <Base title="A gift for you" description="A gift from Caring for My Caregivers." alwaysShow noindex hideJoin>
   <section class="gift-page">
@@ -82,7 +82,7 @@ const picks = Object.fromEntries(Object.entries(themes).map(([k, t]) => [k, t.pi
     import qrcode from 'qrcode-generator';
     const config = JSON.parse(document.getElementById('occasions')!.textContent || '{}');
     const occasions: Record<string, string> = config.occasions;
-    const picks: Record<string, number> = config.picks;
+    const picks: Record<string, [number, number]> = config.picks;
     // Older links used these occasions; show them with the closest theme.
     const aliases: Record<string, string> = { gift: 'justbecause', thanks: 'justbecause' };
     const $ = (id: string) => document.getElementById(id) as HTMLElement & HTMLAnchorElement;
@@ -96,9 +96,12 @@ const picks = Object.fromEntries(Object.entries(themes).map(([k, t]) => [k, t.pi
     const asked = params.get('occasion') || '';
     const occasion = Object.hasOwn(occasions, asked) ? asked : (aliases[asked] || 'christmas');
     // Corner artwork: the theme's chosen sample, or ?art=1..3 to preview another.
-    const artNo = /^[1-3]$/.test(params.get('art') || '') ? params.get('art') : String(picks[occasion]);
-    const art = document.querySelector<HTMLElement>(`#gift-art [data-art="${occasion}-${artNo}"]`);
-    if (art) ['corner-left', 'corner-right'].forEach((cid) => { document.getElementById(cid)!.innerHTML = art.innerHTML; });
+    const artParam = /^[1-3]$/.test(params.get('art') || '') ? Number(params.get('art')) : 0;
+    const [leftNo, rightNo] = artParam ? [artParam, artParam] : picks[occasion];
+    ([['corner-left', leftNo], ['corner-right', rightNo]] as const).forEach(([cid, no]) => {
+      const art = document.querySelector<HTMLElement>(`#gift-art [data-art="${occasion}-${no}"]`);
+      if (art) document.getElementById(cid)!.innerHTML = art.innerHTML;
+    });
     const recipientView = params.get('view') === '1';
 
     const product = document.querySelector<HTMLElement>(`.gift-product[data-slug="${CSS.escape(slug)}"]`);
