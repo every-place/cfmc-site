@@ -27,8 +27,8 @@ const PRODUCTS = Object.fromEntries(productList.map((p) => [p.slug, {
 // for one product could unlock another.
 const ON_SALE = productList.filter((p) => p.buyUrl).length;
 
-// A buyer can re-download for this long after paying (new device, lost file).
-const DOWNLOAD_WINDOW_DAYS = 60;
+// A buyer (or the person they gave it to) can download for this long after paying.
+const DOWNLOAD_WINDOW_DAYS = 365;
 
 export async function handleDownload(request, env, url) {
   const slug = url.pathname.replace(/^\/download\//, '').replace(/\/$/, '');
