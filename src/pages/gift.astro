@@ -1,0 +1,207 @@
+---
+// Printable / shareable gift certificate for a Store download.
+//
+// The buyer pays as usual, then fills in the "Giving this as a gift?" box on /thank-you,
+// which opens this page:
+//   /gift?product=<slug>&session_id=cs_...&to=Name&from=Name&occasion=christmas&note=...
+// The buyer can print it, copy the link, or email it. The link they share adds &view=1,
+// which hides the buyer's tools and shows the recipient a "Download your gift" button
+// (the same paid download link the buyer has; the Worker checks the purchase with Stripe).
+// Everything is filled in by the browser, so nothing about the gift is stored on the site.
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { allProducts as products } from '../data/products';
+
+// Headline per occasion (the first is the default).
+const occasions = {
+  christmas: 'Merry Christmas',
+  gift: 'A Gift for You',
+  birthday: 'Happy Birthday',
+  thinking: 'Thinking of You',
+  thanks: 'Thank You',
+};
+---
+<Base title="A gift for you" description="A gift from Caring for My Caregivers." alwaysShow noindex hideJoin>
+  <section class="gift-page">
+    <div class="container">
+      <div class="gift-tools card" id="gift-tools" hidden>
+        <h1 class="gift-tools-title">Your gift certificate is ready</h1>
+        <p>Print it to tuck into a card, or send the link by email or text. Whoever has the link can download the gift, so share it only with the person it's for.</p>
+        <p class="gift-actions">
+          <button class="btn" type="button" id="print">Print</button>
+          <a class="btn ghost" id="email" href="#">Email it</a>
+          <button class="btn ghost" type="button" id="copy">Copy link</button>
+        </p>
+        <p class="meta" id="copied" role="status"></p>
+        <p class="meta"><a id="edit" href="#">Change the names or note</a></p>
+      </div>
+
+      <div class="gift-cert" id="cert">
+        <div class="gift-cert-inner">
+          <img class="gift-logo" src="/images/logo-sm.webp" alt="Caring for My Caregivers" width="60" height="60" />
+          <p class="gift-occasion" id="occasion">{occasions.christmas}</p>
+          <p class="gift-to" id="to-line" hidden>for <span id="to"></span></p>
+          <div class="gift-body">
+            {products.map((p) => (
+              <div class="gift-product" data-slug={p.slug} hidden>
+                {p.image && <img src={p.image} alt={`${p.name} cover`} width={p.imageWidth} height={p.imageHeight} />}
+                <div>
+                  <p class="gift-kicker">A gift of</p>
+                  <p class="gift-name">{p.name}</p>
+                  {p.subtitle && <p class="gift-sub">{p.subtitle}</p>}
+                  <p class="gift-by">by Kristen Dean</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p class="gift-note" id="note" hidden></p>
+          <p class="gift-from" id="from-line" hidden>With love, <span id="from"></span></p>
+          <div class="gift-redeem">
+            <div class="gift-qr" id="qr" aria-hidden="true"></div>
+            <div>
+              <p class="gift-how"><strong>To open your gift:</strong> scan this code with your phone's camera, or open the gift link you were sent. It's an instant PDF download you can print or read on a tablet.</p>
+            </div>
+          </div>
+          <p class="gift-pillars">Support &#9829; Encourage &#9829; Empower</p>
+        </div>
+      </div>
+
+      <div class="gift-open" id="gift-open" hidden>
+        <p><a class="btn" id="download" href="#">Download your gift (PDF)</a></p>
+        <p class="meta">Save the PDF somewhere easy to find, like your Files or Books app. Questions? Email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+      </div>
+
+      <p class="note gift-missing" id="gift-missing" hidden>This gift link looks incomplete. Please ask the person who sent it to share the link again, or write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> and Kristen will help.</p>
+
+      <p class="meta gift-crisis">If you are in crisis or having thoughts of suicide, call or text the 988 Suicide &amp; Crisis Lifeline (U.S.).</p>
+    </div>
+  </section>
+
+  <script is:inline type="application/json" id="occasions" set:html={JSON.stringify(occasions)}></script>
+  <script>
+    import qrcode from 'qrcode-generator';
+    const occasions: Record<string, string> = JSON.parse(document.getElementById('occasions')!.textContent || '{}');
+    const $ = (id: string) => document.getElementById(id) as HTMLElement & HTMLAnchorElement;
+    const params = new URLSearchParams(location.search);
+    const slug = params.get('product') || '';
+    const id = params.get('session_id') || '';
+    const clean = (s: string | null, n: number) => (s || '').replace(/\s+/g, ' ').trim().slice(0, n);
+    const to = clean(params.get('to'), 60);
+    const from = clean(params.get('from'), 60);
+    const note = (params.get('note') || '').trim().slice(0, 400);
+    const occasion = Object.hasOwn(occasions, params.get('occasion') || '') ? params.get('occasion')! : 'christmas';
+    const recipientView = params.get('view') === '1';
+
+    const product = document.querySelector<HTMLElement>(`.gift-product[data-slug="${CSS.escape(slug)}"]`);
+    const valid = product && /^cs_(test|live)_[A-Za-z0-9]+$/.test(id);
+    if (!valid) {
+      $('gift-missing').hidden = false;
+      $('cert').hidden = true;
+    } else {
+      product.hidden = false;
+      $('occasion').textContent = occasions[occasion];
+      if (to) { $('to').textContent = to; $('to-line').hidden = false; }
+      if (from) { $('from').textContent = from; $('from-line').hidden = false; }
+      if (note) { const n = $('note'); n.textContent = note; n.hidden = false; }
+
+      // The link the recipient opens: this page in recipient view.
+      const share = new URL('/gift', location.origin);
+      share.searchParams.set('product', slug);
+      share.searchParams.set('session_id', id);
+      if (to) share.searchParams.set('to', to);
+      if (from) share.searchParams.set('from', from);
+      share.searchParams.set('occasion', occasion);
+      if (note) share.searchParams.set('note', note);
+      share.searchParams.set('view', '1');
+      const shareUrl = share.toString();
+
+      // The printed code skips the note so it stays easy to scan.
+      const scan = new URL(share);
+      scan.searchParams.delete('note');
+
+      const qrBox = $('qr');
+      try {
+        const qr = qrcode(0, 'M');
+        qr.addData(scan.toString());
+        qr.make();
+        qrBox.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 0, scalable: true });
+      } catch { qrBox.hidden = true; }
+
+      const download = `/download/${encodeURIComponent(slug)}?session_id=${encodeURIComponent(id)}`;
+      if (recipientView) {
+        $('download').href = download;
+        $('gift-open').hidden = false;
+      } else {
+        $('gift-tools').hidden = false;
+        $('print').addEventListener('click', () => window.print());
+        const name = product.querySelector('.gift-name')!.textContent;
+        const subject = `${occasions[occasion]}${to ? `, ${to}` : ''}! A gift for you`;
+        const body = `${to ? `Dear ${to},\n\n` : ''}I'm giving you "${name}" by Kristen Dean of Caring for My Caregivers.${note ? `\n\n${note}` : ''}\n\nOpen your gift here:\n${shareUrl}${from ? `\n\nWith love,\n${from}` : ''}`;
+        $('email').href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        $('copy').addEventListener('click', async () => {
+          const status = $('copied');
+          try { await navigator.clipboard.writeText(shareUrl); status.textContent = 'Link copied. Paste it into a text or message.'; }
+          catch { status.textContent = shareUrl; }
+        });
+        const back = new URL('/thank-you', location.origin);
+        back.searchParams.set('product', slug);
+        back.searchParams.set('session_id', id);
+        back.hash = 'gift';
+        $('edit').href = back.toString();
+      }
+    }
+  </script>
+</Base>
+
+<style>
+  .gift-page [hidden] { display: none !important; }
+  .gift-page { padding: 40px 0 56px; background: radial-gradient(ellipse at top, var(--cream) 0%, var(--lavender-soft) 50%, var(--cream-soft) 85%); }
+  .gift-tools { max-width: 760px; margin: 0 auto 28px; text-align: center; }
+  .gift-tools-title { font-size: clamp(1.5rem, 4vw, 2rem); }
+  .gift-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .gift-actions button { font: inherit; cursor: pointer; }
+
+  .gift-cert { max-width: 760px; margin: 0 auto; background: linear-gradient(135deg, #e8557a, #93174c 45%, #8e6bb8); padding: 10px; border-radius: 22px; box-shadow: 0 18px 50px rgba(90,10,51,.22); }
+  .gift-cert-inner { background: #fff; border-radius: 14px; padding: 34px 40px 26px; text-align: center; outline: 1px solid var(--line); outline-offset: -12px; }
+  .gift-logo { width: 72px; height: 72px; margin: 0 auto 4px; }
+  .gift-occasion { font-family: var(--script); color: var(--burgundy); font-size: clamp(2.6rem, 8vw, 4rem); line-height: 1.1; margin: 0; }
+  .gift-to { font-family: var(--serif); font-size: 1.5rem; color: var(--plum); margin: 4px 0 0; }
+  .gift-to span { font-style: italic; }
+  .gift-body { margin: 22px 0 8px; }
+  .gift-product { display: flex; gap: 24px; align-items: center; justify-content: center; text-align: left; }
+  .gift-product img { width: 140px; border-radius: 8px; box-shadow: 0 8px 24px rgba(90,10,51,.2); flex: none; }
+  .gift-kicker { text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; color: var(--gold); font-weight: 700; margin: 0; }
+  .gift-name { font-family: var(--serif); font-size: 1.6rem; color: var(--plum); line-height: 1.25; margin: 2px 0 6px; font-weight: 600; }
+  .gift-sub { font-style: italic; color: var(--muted); margin: 0 0 4px; line-height: 1.4; }
+  .gift-by { color: var(--muted); margin: 0; font-size: 1rem; }
+  .gift-note { font-family: var(--serif); font-style: italic; font-size: 1.15rem; max-width: 560px; margin: 18px auto 0; white-space: pre-line; color: var(--text); }
+  .gift-from { font-family: var(--script); font-size: 2rem; color: var(--burgundy); margin: 10px 0 0; line-height: 1.2; }
+  .gift-redeem { display: flex; gap: 18px; align-items: center; text-align: left; margin: 22px auto 0; padding: 16px; max-width: 600px; border-radius: 12px; background: var(--cream-soft); border: 1px dashed var(--line); }
+  .gift-qr { width: 104px; height: 104px; flex: none; background: #fff; padding: 6px; border-radius: 6px; }
+  .gift-qr :global(svg) { width: 100%; height: 100%; display: block; }
+  .gift-how { margin: 0 0 6px; font-size: .95rem; line-height: 1.5; }
+  .gift-pillars { margin: 18px 0 0; font-size: .85rem; letter-spacing: .08em; color: var(--gold); }
+  .gift-open { text-align: center; margin-top: 28px; }
+  .gift-missing { max-width: 640px; margin: 0 auto; }
+  .gift-crisis { text-align: center; margin-top: 28px; }
+
+  @media (max-width: 560px) {
+    .gift-cert-inner { padding: 26px 18px 20px; }
+    .gift-product { flex-direction: column; text-align: center; }
+    .gift-redeem { flex-direction: column; text-align: center; }
+  }
+
+  @media print {
+    @page { size: letter landscape; margin: 0.4in; }
+    :global(.site-header), :global(.site-footer), :global(.skip), .gift-tools, .gift-open, .gift-crisis, .gift-missing { display: none !important; }
+    :global(body) { background: #fff; }
+    .gift-page { background: none; padding: 0; }
+    .gift-cert { box-shadow: none; max-width: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .gift-cert-inner { padding: 18px 34px 14px; }
+    .gift-logo { width: 56px; height: 56px; }
+    .gift-body { margin: 12px 0 4px; }
+    .gift-product img { width: 110px; }
+    .gift-redeem { margin-top: 12px; padding: 10px 14px; }
+    .gift-qr { width: 92px; height: 92px; }
+  }
+</style>

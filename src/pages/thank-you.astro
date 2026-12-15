@@ -24,13 +24,32 @@ import { allProducts as products } from '../data/products';
         </div>
       ))}
       <p id="no-session" class="note" hidden>We couldn't find your purchase code on this page. Please use the link in your Stripe receipt email, or write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> and Kristen will send your download.</p>
+      <form class="card gift-form" id="gift" action="/gift" method="get" hidden>
+        <h3>Giving this as a gift?</h3>
+        <p>Make a gift certificate you can print or send by email or text. The person you give it to can download it from the certificate.</p>
+        <input type="hidden" name="product" />
+        <input type="hidden" name="session_id" />
+        <label>To <input name="to" maxlength="60" placeholder="Their name" autocomplete="off" /></label>
+        <label>From <input name="from" maxlength="60" placeholder="Your name" autocomplete="name" /></label>
+        <label>Occasion
+          <select name="occasion">
+            <option value="christmas">Merry Christmas</option>
+            <option value="gift">A Gift for You</option>
+            <option value="birthday">Happy Birthday</option>
+            <option value="thinking">Thinking of You</option>
+            <option value="thanks">Thank You</option>
+          </select>
+        </label>
+        <label>A short note (optional) <textarea name="note" maxlength="400" rows="3" placeholder="You take such good care of everyone. This one is for you."></textarea></label>
+        <p><button class="btn" type="submit">Make my gift certificate</button></p>
+      </form>
       <div class="card" style="text-align:left;margin-top:28px">
         <h3>A few tips</h3>
         <ul>
           <li>Save the PDF somewhere easy to find, like your Files or Books app.</li>
           <li>You can print it at home, or use it on a tablet with a PDF app.</li>
-          <li>Bookmark this page. The download link works for 60 days if you need it again on another device.</li>
-          <li>It's for your personal use. Please send friends here to get their own copy.</li>
+          <li>Bookmark this page. The download link works for a year if you need it again on another device.</li>
+          <li>It's for your personal use, or for the person you give it to. Please send other friends here to get their own copy.</li>
         </ul>
         {products.map((p, i) => p.disclaimer && <p class="meta thanks-product" data-slug={p.slug} hidden={i !== 0}>{p.disclaimer} If you are in crisis or having thoughts of suicide, call or text the 988 Suicide &amp; Crisis Lifeline (U.S.).</p>)}
         <p>Questions? Email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
@@ -51,8 +70,20 @@ import { allProducts as products } from '../data/products';
         a.href = `${a.dataset.href}?session_id=${encodeURIComponent(id)}`;
         w.hidden = false;
       });
+      const form = document.getElementById('gift') as HTMLFormElement;
+      (form.elements.namedItem('product') as HTMLInputElement).value = slug;
+      (form.elements.namedItem('session_id') as HTMLInputElement).value = id;
+      form.hidden = false;
+      if (location.hash === '#gift') form.scrollIntoView();
     } else {
       document.getElementById('no-session')!.hidden = false;
     }
   </script>
 </Base>
+
+<style>
+  .gift-form { text-align: left; margin-top: 28px; border-color: var(--rose); }
+  .gift-form label { display: block; font-weight: 600; margin: 0 0 12px; }
+  .gift-form input, .gift-form select, .gift-form textarea { display: block; width: 100%; margin-top: 4px; font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--text); }
+  .gift-form button { font: inherit; font-weight: 600; border: 0; cursor: pointer; }
+</style>
