@@ -11,15 +11,12 @@
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
 import { allProducts as products } from '../data/products';
+import { themes } from '../data/gift-art';
 
-// Headline per occasion (the first is the default).
-const occasions = {
-  christmas: 'Merry Christmas',
-  gift: 'A Gift for You',
-  birthday: 'Happy Birthday',
-  thinking: 'Thinking of You',
-  thanks: 'Thank You',
-};
+// Headline per occasion (the first is the default), and its corner artwork.
+const occasions = Object.fromEntries(Object.entries(themes).map(([k, t]) => [k, t.label]));
+const artList = Object.entries(themes).flatMap(([k, t]) => t.art.map((a, i) => [`${k}-${i + 1}`, a]));
+const picks = Object.fromEntries(Object.entries(themes).map(([k, t]) => [k, t.pick]));
 ---
 <Base title="A gift for you" description="A gift from Caring for My Caregivers." alwaysShow noindex hideJoin>
   <section class="gift-page">
@@ -38,6 +35,8 @@ const occasions = {
 
       <div class="gift-cert" id="cert">
         <div class="gift-cert-inner">
+          <div class="gift-corner gift-corner-left" id="corner-left" aria-hidden="true"></div>
+          <div class="gift-corner gift-corner-right" id="corner-right" aria-hidden="true"></div>
           <img class="gift-logo" src="/images/logo-sm.webp" alt="Caring for My Caregivers" width="60" height="60" />
           <p class="gift-occasion" id="occasion">{occasions.christmas}</p>
           <p class="gift-to" id="to-line" hidden>for <span id="to"></span></p>
@@ -77,10 +76,15 @@ const occasions = {
     </div>
   </section>
 
-  <script is:inline type="application/json" id="occasions" set:html={JSON.stringify(occasions)}></script>
+  <script is:inline type="application/json" id="occasions" set:html={JSON.stringify({ occasions, picks })}></script>
+  <div hidden id="gift-art">{artList.map(([key, art]) => <div data-art={key} set:html={art} />)}</div>
   <script>
     import qrcode from 'qrcode-generator';
-    const occasions: Record<string, string> = JSON.parse(document.getElementById('occasions')!.textContent || '{}');
+    const config = JSON.parse(document.getElementById('occasions')!.textContent || '{}');
+    const occasions: Record<string, string> = config.occasions;
+    const picks: Record<string, number> = config.picks;
+    // Older links used these occasions; show them with the closest theme.
+    const aliases: Record<string, string> = { gift: 'justbecause', thanks: 'justbecause' };
     const $ = (id: string) => document.getElementById(id) as HTMLElement & HTMLAnchorElement;
     const params = new URLSearchParams(location.search);
     const slug = params.get('product') || '';
@@ -89,7 +93,12 @@ const occasions = {
     const to = clean(params.get('to'), 60);
     const from = clean(params.get('from'), 60);
     const note = (params.get('note') || '').trim().slice(0, 400);
-    const occasion = Object.hasOwn(occasions, params.get('occasion') || '') ? params.get('occasion')! : 'christmas';
+    const asked = params.get('occasion') || '';
+    const occasion = Object.hasOwn(occasions, asked) ? asked : (aliases[asked] || 'christmas');
+    // Corner artwork: the theme's chosen sample, or ?art=1..3 to preview another.
+    const artNo = /^[1-3]$/.test(params.get('art') || '') ? params.get('art') : String(picks[occasion]);
+    const art = document.querySelector<HTMLElement>(`#gift-art [data-art="${occasion}-${artNo}"]`);
+    if (art) ['corner-left', 'corner-right'].forEach((cid) => { document.getElementById(cid)!.innerHTML = art.innerHTML; });
     const recipientView = params.get('view') === '1';
 
     const product = document.querySelector<HTMLElement>(`.gift-product[data-slug="${CSS.escape(slug)}"]`);
@@ -162,7 +171,12 @@ const occasions = {
   .gift-actions button { font: inherit; cursor: pointer; }
 
   .gift-cert { max-width: 760px; margin: 0 auto; background: linear-gradient(135deg, #e8557a, #93174c 45%, #8e6bb8); padding: 10px; border-radius: 22px; box-shadow: 0 18px 50px rgba(90,10,51,.22); }
-  .gift-cert-inner { background: #fff; border-radius: 14px; padding: 34px 40px 26px; text-align: center; outline: 1px solid var(--line); outline-offset: -12px; }
+  .gift-cert-inner { position: relative; overflow: hidden; background: #fff; border-radius: 14px; padding: 34px 40px 26px; text-align: center; outline: 1px solid var(--line); outline-offset: -12px; }
+  .gift-corner { position: absolute; top: 0; width: 215px; height: 215px; pointer-events: none; }
+  .gift-corner :global(svg) { width: 100%; height: 100%; display: block; }
+  .gift-corner-right { right: 0; }
+  .gift-corner-left { left: 0; transform: scaleX(-1); }
+  .gift-occasion, .gift-to, .gift-logo { position: relative; }
   .gift-logo { width: 72px; height: 72px; margin: 0 auto 4px; }
   .gift-occasion { font-family: var(--script); color: var(--burgundy); font-size: clamp(2.6rem, 8vw, 4rem); line-height: 1.1; margin: 0; }
   .gift-to { font-family: var(--serif); font-size: 1.5rem; color: var(--plum); margin: 4px 0 0; }
@@ -186,6 +200,7 @@ const occasions = {
   .gift-crisis { text-align: center; margin-top: 28px; }
 
   @media (max-width: 560px) {
+    .gift-corner { width: 96px; height: 96px; }
     .gift-cert-inner { padding: 26px 18px 20px; }
     .gift-product { flex-direction: column; text-align: center; }
     .gift-redeem { flex-direction: column; text-align: center; }
@@ -198,7 +213,12 @@ const occasions = {
     .gift-page { background: none; padding: 0; }
     .gift-cert { box-shadow: none; max-width: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .gift-cert-inner { padding: 18px 34px 14px; }
-    .gift-logo { width: 56px; height: 56px; }
+    .gift-corner { position: absolute; top: 0; width: 215px; height: 215px; pointer-events: none; }
+  .gift-corner :global(svg) { width: 100%; height: 100%; display: block; }
+  .gift-corner-right { right: 0; }
+  .gift-corner-left { left: 0; transform: scaleX(-1); }
+  .gift-occasion, .gift-to, .gift-logo { position: relative; }
+  .gift-logo { width: 56px; height: 56px; }
     .gift-body { margin: 12px 0 4px; }
     .gift-product img { width: 110px; }
     .gift-redeem { margin-top: 12px; padding: 10px 14px; }

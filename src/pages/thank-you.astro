@@ -6,6 +6,7 @@
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
 import { allProducts as products } from '../data/products';
+import { themes } from '../data/gift-art';
 ---
 <Base title="Thank you" description="Thank you for your purchase." alwaysShow noindex>
   <section class="hero">
@@ -33,11 +34,7 @@ import { allProducts as products } from '../data/products';
         <label>From <input name="from" maxlength="60" placeholder="Your name" autocomplete="name" /></label>
         <label>Occasion
           <select name="occasion">
-            <option value="christmas">Merry Christmas</option>
-            <option value="gift">A Gift for You</option>
-            <option value="birthday">Happy Birthday</option>
-            <option value="thinking">Thinking of You</option>
-            <option value="thanks">Thank You</option>
+            {Object.entries(themes).map(([k, t]) => <option value={k}>{t.label}</option>)}
           </select>
         </label>
         <label>A short note (optional) <textarea name="note" maxlength="400" rows="3" placeholder="You take such good care of everyone. This one is for you."></textarea></label>
