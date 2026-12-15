@@ -25,10 +25,22 @@ const picks = Object.fromEntries(Object.entries(themes).map(([k, t]) => [k, Arra
         <h1 class="gift-tools-title">Your gift certificate is ready</h1>
         <p>Print it to tuck into a card, or send the link by email or text. Whoever has the link can download the gift, so share it only with the person it's for.</p>
         <p class="gift-actions">
-          <button class="btn" type="button" id="print">Print</button>
-          <a class="btn ghost" id="email" href="#">Email it</a>
+          <button class="btn" type="button" id="share" hidden>Share…</button>
+          <button class="btn ghost" type="button" id="email-toggle" aria-expanded="false" aria-controls="email-menu">Email it</button>
           <button class="btn ghost" type="button" id="copy">Copy link</button>
+          <button class="btn ghost" type="button" id="print">Print or save as PDF</button>
         </p>
+        <div class="gift-email" id="email-menu" hidden>
+          <p class="gift-email-q">Which email do you use?</p>
+          <p class="gift-actions">
+            <a class="btn ghost" id="email-gmail" target="_blank" rel="noopener">Gmail</a>
+            <a class="btn ghost" id="email-outlook" target="_blank" rel="noopener">Outlook / Hotmail</a>
+            <a class="btn ghost" id="email-yahoo" target="_blank" rel="noopener">Yahoo</a>
+            <a class="btn ghost" id="email-other">Mail app on this device</a>
+            <button class="btn ghost" type="button" id="email-copy">Other: copy the email</button>
+          </p>
+          <p class="meta" id="email-status" role="status">A new email opens with the gift link already written in. Just add their email address and send.</p>
+        </div>
         <p class="meta" id="copied" role="status"></p>
         <p class="meta"><a id="edit" href="#">Change the names or note</a></p>
       </div>
@@ -149,7 +161,29 @@ const picks = Object.fromEntries(Object.entries(themes).map(([k, t]) => [k, Arra
         const name = product.querySelector('.gift-name')!.textContent;
         const subject = `${occasions[occasion]}${to ? `, ${to}` : ''}! A gift for you`;
         const body = `${to ? `Dear ${to},\n\n` : ''}I'm giving you "${name}" by Kristen Dean of Caring for My Caregivers.${note ? `\n\n${note}` : ''}\n\nOpen your gift here:\n${shareUrl}${from ? `\n\nWith love,\n${from}` : ''}`;
-        $('email').href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const su = encodeURIComponent(subject), bo = encodeURIComponent(body);
+        $('email-gmail').href = `https://mail.google.com/mail/?view=cm&fs=1&su=${su}&body=${bo}`;
+        $('email-outlook').href = `https://outlook.live.com/mail/0/deeplink/compose?subject=${su}&body=${bo}`;
+        $('email-yahoo').href = `https://compose.mail.yahoo.com/?subject=${su}&body=${bo}`;
+        $('email-other').href = `mailto:?subject=${su}&body=${bo}`;
+        $('email-copy').addEventListener('click', async () => {
+          const status = $('email-status');
+          try { await navigator.clipboard.writeText(`${subject}\n\n${body}`); status.textContent = 'Email copied. Open your email, start a new message, and paste it in.'; }
+          catch { status.textContent = `${subject} ${body}`; }
+        });
+        $('email-toggle').addEventListener('click', () => {
+          const menu = $('email-menu');
+          menu.hidden = !menu.hidden;
+          $('email-toggle').setAttribute('aria-expanded', String(!menu.hidden));
+        });
+        // Phones and many computers have a built-in share sheet (Messages, Messenger, WhatsApp, mail apps...).
+        if (navigator.share) {
+          const share = $('share');
+          share.hidden = false;
+          share.addEventListener('click', () => {
+            navigator.share({ title: subject, text: `${to ? `${to}, ` : ''}here's a gift for you from Caring for My Caregivers:`, url: shareUrl }).catch(() => {});
+          });
+        }
         $('copy').addEventListener('click', async () => {
           const status = $('copied');
           try { await navigator.clipboard.writeText(shareUrl); status.textContent = 'Link copied. Paste it into a text or message.'; }
@@ -171,7 +205,9 @@ const picks = Object.fromEntries(Object.entries(themes).map(([k, t]) => [k, Arra
   .gift-tools { max-width: 760px; margin: 0 auto 28px; text-align: center; }
   .gift-tools-title { font-size: clamp(1.5rem, 4vw, 2rem); }
   .gift-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-  .gift-actions button { font: inherit; cursor: pointer; }
+  .gift-actions button { font-family: inherit; font-size: inherit; line-height: inherit; cursor: pointer; }
+  .gift-email { margin: 6px auto 4px; padding: 14px 12px 4px; border-top: 1px solid var(--line); }
+  .gift-email-q { font-weight: 600; margin-bottom: 8px; }
 
   .gift-cert { max-width: 760px; margin: 0 auto; background: linear-gradient(135deg, #e8557a, #93174c 45%, #8e6bb8); padding: 10px; border-radius: 22px; box-shadow: 0 18px 50px rgba(90,10,51,.22); }
   .gift-cert-inner { position: relative; overflow: hidden; background: #fff; border-radius: 14px; padding: 34px 40px 26px; text-align: center; outline: 1px solid var(--line); outline-offset: -12px; }
