@@ -25,6 +25,30 @@
     "paymentLinkId": "plink_1UisFAGzW6mclEERZX3FwKF1"
   },
   {
+    "slug": "beyond-the-care",
+    "name": "Beyond the Care, There Is You",
+    "subtitle": "30 Days of Rediscovering Yourself While Caring for Someone You Love",
+    "description": "Caregiving can slowly crowd out the person you were before. This gentle 30-day guide helps you notice what caregiving is asking of you, make room for your feelings, rediscover the parts of yourself you set aside, and make space for your own needs alongside the care you give.",
+    "bullets": [
+      "30 daily messages from Kristen, each with two reflection questions and a simple activity",
+      "Four gentle phases: Recognize, Release, Reclaim and Reconnect",
+      "Extra writing space, notes pages and a caregiver resource page",
+      "No pressure: skip a day, write only a few words, or come back whenever you're ready"
+    ],
+    "format": "Instant PDF download, 99 pages, printable",
+    "image": "/images/store/beyond-the-care-cover.webp",
+    "imageWidth": 900,
+    "imageHeight": 1165,
+    "imageAlt": "Cover of Beyond the Care, There Is You: 30 Days of Rediscovering Yourself While Caring for Someone You Love, by Kristen Dean",
+    "buyUrl": "",
+    "buyLabel": "Get Beyond the Care",
+    "file": "beyond-the-care.pdf",
+    "downloadName": "Beyond-the-Care-There-Is-You.pdf",
+    "paymentLinkEnv": "BEYOND_THE_CARE_PAYMENT_LINK",
+    "disclaimer": "This book offers reflective support. It is not a substitute for professional medical or mental-health advice.",
+    "paymentLinkId": ""
+  },
+  {
     "slug": "dementia-care-cards",
     "name": "What Do I Say? Dementia Care Cards",
     "subtitle": "Gentle words for difficult moments",
