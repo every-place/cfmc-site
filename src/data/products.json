@@ -46,13 +46,13 @@
     "imageWidth": 900,
     "imageHeight": 1165,
     "imageAlt": "Cover of Beyond the Care, There Is You: 30 Days of Rediscovering Yourself While Caring for Someone You Love, by Kristen Dean",
-    "buyUrl": "",
+    "buyUrl": "https://buy.stripe.com/cNieVd4WZ6QF0EXeqa6c002",
     "buyLabel": "Get Beyond the Care",
     "file": "beyond-the-care.pdf",
     "downloadName": "Beyond-the-Care-There-Is-You.pdf",
     "paymentLinkEnv": "BEYOND_THE_CARE_PAYMENT_LINK",
     "disclaimer": "This book offers reflective support. It is not a substitute for professional medical or mental-health advice.",
-    "paymentLinkId": ""
+    "paymentLinkId": "plink_1UmnFSGzW6mclEERzVVZ0h3r"
   },
   {
     "slug": "dementia-care-cards",
