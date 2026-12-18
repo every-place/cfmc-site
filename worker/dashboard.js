@@ -43,7 +43,7 @@ export async function handleDashboard(request, env, url) {
 
 // ---------- password ----------
 
-async function checkPassword(request, env) {
+export async function checkPassword(request, env) {
   const ask = (msg) => new Response(msg, {
     status: 401,
     headers: { 'WWW-Authenticate': 'Basic realm="CFMC dashboard", charset="UTF-8"', 'Cache-Control': 'no-store' },
@@ -283,7 +283,7 @@ function render({ days, start, end, traffic, sales, lists }) {
 </style></head><body><main>
 <header>
   <h1>Caring for My Caregivers · Dashboard</h1>
-  <nav class="range">${Object.entries(RANGES).map(([d, name]) => `<a href="?days=${d}"${Number(d) === days ? ' class="on" aria-current="page"' : ''}>${name}</a>`).join('')}</nav>
+  <nav class="range"><a href="/admin/publishing">Publishing checklist</a>${Object.entries(RANGES).map(([d, name]) => `<a href="?days=${d}"${Number(d) === days ? ' class="on" aria-current="page"' : ''}>${name}</a>`).join('')}</nav>
 </header>
 
 <section class="tiles">
