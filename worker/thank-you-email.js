@@ -3,12 +3,13 @@
 // Stripe calls POST /stripe/webhook when a checkout finishes (event
 // checkout.session.completed). We check Stripe's signature, find the product by its
 // Payment Link, and send Kristen's thank-you letter for that product (worker/emails/<slug>.txt)
-// through ZeptoMail (Zoho's email-sending service), with the buyer's download link.
+// through Zoho CPaaS (formerly ZeptoMail, Zoho's email-sending service), with the buyer's download link.
 // Products without a letter file get no email.
 //
 // Cloudflare secrets (Worker > Settings > Variables and Secrets):
 //   STRIPE_WEBHOOK_SECRET  the webhook's signing secret (whsec_...) from Stripe
-//   ZEPTOMAIL_TOKEN        ZeptoMail "Send Mail" token (the part after "Zoho-enczapikey ")
+//   ZEPTOMAIL_TOKEN        Mail Agent API key / "Send Mail" token from Zoho CPaaS (formerly ZeptoMail),
+//                         only the part after "Zoho-enczapikey "; the code adds that prefix
 // Adding the buyer to the Zoho Campaigns "Customers" list (skipped until all four are set):
 //   ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET   from the Self Client at api-console.zoho.com
 //   ZOHO_REFRESH_TOKEN                   long-lived token from the Self Client's one-time code
@@ -64,7 +65,7 @@ export async function handleStripeWebhook(request, env) {
 
   const downloadUrl = `${SITE}/thank-you?product=${product.slug}&session_id=${session.id}`;
   const { subject, html, text } = buildEmail(letter, product, downloadUrl);
-  const res = await fetch('https://api.zeptomail.com/v1.1/email', {
+  const res = await fetch('https://cpaas.zoho.com/v1.1/email', {
     method: 'POST',
     headers: {
       Authorization: `Zoho-enczapikey ${env.ZEPTOMAIL_TOKEN}`,
@@ -82,7 +83,7 @@ export async function handleStripeWebhook(request, env) {
   });
   if (!res.ok) {
     // A non-2xx makes Stripe retry later.
-    console.log('ZeptoMail error', res.status, await res.text());
+    console.log('Zoho CPaaS email error', res.status, await res.text());
     return new Response('Email failed', { status: 502 });
   }
   if (env.DOWNLOADS) await env.DOWNLOADS.put(marker, new Date().toISOString());
