@@ -65,26 +65,34 @@ export async function handleStripeWebhook(request, env) {
 
   const downloadUrl = `${SITE}/thank-you?product=${product.slug}&session_id=${session.id}`;
   const { subject, html, text } = buildEmail(letter, product, downloadUrl);
-  const res = await fetch('https://cpaas.zoho.com/v1.1/email', {
-    method: 'POST',
-    headers: {
-      Authorization: `Zoho-enczapikey ${env.ZEPTOMAIL_TOKEN}`,
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-    },
-    body: JSON.stringify({
-      from: { address: env.THANK_YOU_FROM || 'info@caringformycaregivers.com', name: 'Kristen at Caring for My Caregivers' },
-      to: [{ email_address: { address: to, name: session.customer_details?.name || '' } }],
-      reply_to: [{ address: env.THANK_YOU_REPLY_TO || 'kristen@caringformycaregivers.com', name: 'Kristen Dean' }],
-      subject,
-      htmlbody: html,
-      textbody: text,
-    }),
-  });
+  let res;
+  try {
+    res = await fetch('https://cpaas.zoho.com/v1.1/email', {
+      method: 'POST',
+      headers: {
+        Authorization: `Zoho-enczapikey ${env.ZEPTOMAIL_TOKEN}`,
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        from: { address: env.THANK_YOU_FROM || 'info@caringformycaregivers.com', name: 'Kristen at Caring for My Caregivers' },
+        to: [{ email_address: { address: to, name: session.customer_details?.name || '' } }],
+        reply_to: [{ address: env.THANK_YOU_REPLY_TO || 'kristen@caringformycaregivers.com', name: 'Kristen Dean' }],
+        subject,
+        htmlbody: html,
+        textbody: text,
+      }),
+    });
+  } catch (e) {
+    console.log('Zoho CPaaS email error', String(e));
+    return new Response(`Email failed: could not reach Zoho CPaaS (${String(e).slice(0, 300)}) | ${zoho}`, { status: 502 });
+  }
   if (!res.ok) {
     // A non-2xx makes Stripe retry later.
-    console.log('Zoho CPaaS email error', res.status, await res.text());
-    return new Response('Email failed', { status: 502 });
+    // Zoho's answer goes in the response, so Stripe shows the reason under the event's delivery details.
+    const detail = (await res.text()).slice(0, 800);
+    console.log('Zoho CPaaS email error', res.status, detail);
+    return new Response(`Email failed: Zoho CPaaS answered ${res.status} ${detail} | ${zoho}`, { status: 502 });
   }
   if (env.DOWNLOADS) await env.DOWNLOADS.put(marker, new Date().toISOString());
   return new Response(`Email sent. ${zoho}`, { status: 200 });
@@ -120,10 +128,10 @@ export function buildEmail(letter, product, downloadUrl) {
   const linkify = (s) => esc(s).replace(/(www\.caringformycaregivers\.com)/g, `<a href="${SITE}" style="color:#93174c">$1</a>`);
   const p = (s) => `<p style="margin:0 0 16px">${linkify(s).replace(/\n/g, '<br>')}</p>`;
   const button = `<p style="margin:8px 0 24px"><a href="${downloadUrl}" style="display:inline-block;background:#93174c;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold">Download ${esc(product.name)}</a></p>`;
-  const footer = `<p style="margin:24px 0 0;font-size:13px;color:#6d5560">Your download link works for 60 days. If you're struggling, call or text the 988 Suicide &amp; Crisis Lifeline (U.S.), any time.</p>`;
+  const footer = `<p style="margin:24px 0 0;font-size:13px;color:#6d5560">Your download link works for one year. If you're struggling, call or text the 988 Suicide &amp; Crisis Lifeline (U.S.), any time.</p>`;
   const html = `<!doctype html><html><body style="margin:0;background:#fff8f8"><div style="max-width:600px;margin:0 auto;padding:32px 24px;font-family:Georgia,serif;font-size:16px;line-height:1.6;color:#3a1f2b">`
     + paragraphs.slice(0, 2).map(p).join('') + button + paragraphs.slice(2).map(p).join('') + footer + `</div></body></html>`;
-  const text = `${paragraphs.slice(0, 2).join('\n\n')}\n\nDownload ${product.name}: ${downloadUrl}\n\n${paragraphs.slice(2).join('\n\n')}\n\nYour download link works for 60 days. If you're struggling, call or text the 988 Suicide & Crisis Lifeline (U.S.), any time.`;
+  const text = `${paragraphs.slice(0, 2).join('\n\n')}\n\nDownload ${product.name}: ${downloadUrl}\n\n${paragraphs.slice(2).join('\n\n')}\n\nYour download link works for one year. If you're struggling, call or text the 988 Suicide & Crisis Lifeline (U.S.), any time.`;
   return { subject, html, text };
 }
 
