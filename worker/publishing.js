@@ -19,14 +19,14 @@ export const STEPS = [
   ['Stripe product', 'Add it to the Stripe Product catalog with its name and price.'],
   ['Payment Link', 'Create a Payment Link for that product.'],
   ['Redirect', `On the Payment Link’s <b>After payment</b> tab, choose “Don’t show confirmation page” and redirect to the thank-you page with <code>?product=</code> and the short name, the same way as Beyond the Care:<br><code class="url" data-redirect>${REDIRECT}</code><br>Keep <code>{CHECKOUT_SESSION_ID}</code> exactly as it is.`],
-  ['Send Claude', 'The <code>buy.stripe.com</code> link, the <code>plink_</code> ID, the R2 file name, the name and price, and the short name. Fill in the boxes above, then use <b>Copy details for Claude</b>.'],
+  ['Send Claude', 'The <code>buy.stripe.com</code> link, the <code>plink_</code> ID, the R2 file name, the name and price, and the short name. Fill in the boxes above, including where the PDF, description and cover are in CFMC&nbsp;-&nbsp;AI, then use <b>Copy details for Claude</b> and paste it to Claude.'],
   ['Build', 'Claude adds it to the Store.'],
   ['Approve', 'Kristen OKs the Store text and the thank-you letter on the preview.'],
   ['Test', 'Aaron makes a test purchase and checks that the download works.'],
   ['Live', 'It goes on sale.'],
 ];
 
-const FIELDS = ['name', 'short', 'price', 'buyUrl', 'plinkId'];
+const FIELDS = ['name', 'short', 'price', 'buyUrl', 'plinkId', 'folder', 'pdfFile', 'descriptionFile', 'coverFile'];
 
 export async function handlePublishing(request, env, url) {
   const denied = await checkPassword(request, env);
@@ -204,7 +204,7 @@ function render(data) {
   }
 
   const doneCount = (p) => p.steps.filter(Boolean).length;
-  const FIELD_LABELS = [['name','Product name'],['short','Short name (R2 file name without .pdf)'],['price','Price'],['buyUrl','buy.stripe.com link'],['plinkId','plink_ ID']];
+  const FIELD_LABELS = [['name','Product name'],['short','Short name (R2 file name without .pdf)'],['price','Price'],['buyUrl','buy.stripe.com link'],['plinkId','plink_ ID'],['folder','CFMC - AI folder, e.g. 02_Books-and-Journals'],['pdfFile','Finished PDF there (READY)'],['descriptionFile','Store description file there'],['coverFile','Cover picture there (READY)']];
 
   function card(p) {
     const n = doneCount(p), finished = n === STEPS.length;
@@ -258,7 +258,8 @@ function render(data) {
     if (e.target.closest('[data-copy]')) {
       const text = 'New product for the Store:\\n' +
         'Name: ' + p.name + '\\nPrice: ' + (p.price || '?') + '\\nShort name: ' + (p.short || '?') +
-        '\\nR2 file name: ' + (p.short ? p.short + '.pdf' : '?') + '\\nBuy link: ' + (p.buyUrl || '?') + '\\nplink ID: ' + (p.plinkId || '?');
+        '\\nR2 file name: ' + (p.short ? p.short + '.pdf' : '?') + '\\nBuy link: ' + (p.buyUrl || '?') + '\\nplink ID: ' + (p.plinkId || '?') +
+        '\\nCFMC - AI folder: ' + (p.folder || '?') + '\\nPDF: ' + (p.pdfFile || '?') + '\\nDescription: ' + (p.descriptionFile || '?') + '\\nCover: ' + (p.coverFile || '?');
       try { await navigator.clipboard.writeText(text); say('Copied'); } catch { say('Could not copy on this device', true); }
     } else if (e.target.closest('[data-delete]')) {
       if (!confirm('Delete the checklist for "' + p.name + '"? This does not change the Store.')) return;
