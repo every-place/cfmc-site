@@ -13,7 +13,7 @@ const KEY = 'admin/publishing-checklists.json';
 const REDIRECT = 'https://caringformycaregivers.com/thank-you?product=SHORT-NAME&session_id={CHECKOUT_SESSION_ID}';
 
 export const STEPS = [
-  ['Start', 'Take the finished PDF from the <b>Products</b> folder in Aaron’s own Dropbox, not the CFMC&nbsp;-&nbsp;AI folder.'],
+  ['Start', 'Copy the finished PDF into the <b>Products</b> folder in Aaron’s own Dropbox, and do every manual step from that copy. That keeps Aaron out of the CFMC&nbsp;-&nbsp;AI folder as much as possible.'],
   ['Rename', 'Lowercase words with dashes, like <code>beyond-the-care.pdf</code>. This is the R2 file name.'],
   ['Upload', 'Put it in the CFMC site’s R2 storage (Cloudflare → R2 → bucket <code>cfmc-downloads</code>) with that exact name.'],
   ['Stripe product', 'Add it to the Stripe Product catalog with its name and price.'],
