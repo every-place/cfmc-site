@@ -78,5 +78,33 @@
     "paymentLinkEnv": "DEMENTIA_CARE_CARDS_PAYMENT_LINK",
     "disclaimer": "This educational resource does not replace medical advice, diagnosis, treatment, or an individualized care plan.",
     "paymentLinkId": "plink_1Uj9GyGzW6mclEERgsPAgdDQ"
+  },
+  {
+    "slug": "heartful-of-activities",
+    "name": "A Heartful of Activities",
+    "subtitle": "A Dementia and Alzheimer’s Activity Book for Connection, Comfort and Joy",
+    "description": "Every moment of connection matters. This compassionate, easy-to-use book offers 75 meaningful activities for people living with dementia and Alzheimer’s, made to honor dignity, support independence and bring moments of comfort, purpose and joy.",
+    "bullets": [
+      "Puzzles, brain-friendly games, word searches and crosswords",
+      "Memory, conversation and reminiscence activities",
+      "Creative, hands-on, sensory and music activities",
+      "Calming coloring pages and printable worksheets",
+      "Caregiver tips, adaptations and safety guidance"
+    ],
+    "closing": [
+      "Sometimes the most precious moments are found simply in being together."
+    ],
+    "format": "Instant PDF download, 153 pages, printable",
+    "image": "/images/store/heartful-of-activities-cover.webp",
+    "imageWidth": 900,
+    "imageHeight": 1351,
+    "imageAlt": "Cover of A Heartful of Activities: A Dementia and Alzheimer’s Activity Book for Connection, Comfort and Joy, by Kristen Dean",
+    "buyUrl": "https://buy.stripe.com/bJe8wP4WZ2ApbjBbdY6c003",
+    "buyLabel": "Get A Heartful of Activities",
+    "file": "heartful-of-activities.pdf",
+    "downloadName": "A-Heartful-of-Activities.pdf",
+    "paymentLinkEnv": "HEARTFUL_OF_ACTIVITIES_PAYMENT_LINK",
+    "disclaimer": "This book is for educational and recreational support. It is not medical advice or a treatment plan; check with your loved one’s healthcare team about swallowing, mobility, pain and behavior changes.",
+    "paymentLinkId": "plink_1UobIoGzW6mclEERY8H5LF4w"
   }
 ]
