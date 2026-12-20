@@ -106,5 +106,40 @@
     "paymentLinkEnv": "HEARTFUL_OF_ACTIVITIES_PAYMENT_LINK",
     "disclaimer": "This book is for educational and recreational support. It is not medical advice or a treatment plan; check with your loved one’s healthcare team about swallowing, mobility, pain and behavior changes.",
     "paymentLinkId": "plink_1UobIoGzW6mclEERY8H5LF4w"
+  },
+  {
+    "slug": "grandpa-memory-today",
+    "name": "Grandpa, Can We Make a Memory Today?",
+    "subtitle": "A Children’s Story About Alzheimer’s, Changing Memories, and a Love That Remains",
+    "description": [
+      "What happens when someone you love begins to forget?",
+      "For Oliver and Ellie, Saturdays with Grandpa have always meant bear-shaped pancakes, silly jokes, garden adventures and making memories. But as Alzheimer’s disease begins to change Grandpa’s world, the children find themselves facing questions and feelings that seem too big for their little hearts.",
+      "With Mom’s gentle guidance and a special notebook called the Today Book, they discover that even when memories change, there are still beautiful moments to share.",
+      "Written from the heart of a caregiver, this beautifully illustrated book helps children ages 5–10 understand Alzheimer’s disease, express their emotions and discover meaningful ways to stay connected with someone they love. Inside you’ll find:"
+    ],
+    "bullets": [
+      "A heartfelt, fully illustrated children’s story",
+      "Age-appropriate answers to difficult questions",
+      "Six interactive activity worksheets",
+      "Six printable encouragement cards",
+      "Practical guidance for parents and caregivers",
+      "A personal letter from the author",
+      "Educational and support resources"
+    ],
+    "closing": [
+      "A compassionate resource for families navigating Alzheimer’s disease together. Because even when memories change, love remains. And little hearts need caring for, too. 💜"
+    ],
+    "format": "Instant PDF download, 59 pages, printable",
+    "image": "/images/store/grandpa-memory-today-cover.webp",
+    "imageWidth": 900,
+    "imageHeight": 1125,
+    "imageAlt": "Cover of Grandpa, Can We Make a Memory Today?, an illustrated children’s book about Alzheimer’s disease by Kristen Dean",
+    "buyUrl": "https://buy.stripe.com/eVqcN5gFHgrf1J1dm66c004",
+    "buyLabel": "Get the Grandpa book",
+    "file": "grandpa-memory-today.pdf",
+    "downloadName": "Grandpa-Can-We-Make-a-Memory-Today.pdf",
+    "paymentLinkEnv": "GRANDPA_MEMORY_TODAY_PAYMENT_LINK",
+    "disclaimer": "This book is for education and family support. It is not medical or mental-health advice; talk with your loved one’s healthcare team and your child’s doctor or counselor about specific concerns.",
+    "paymentLinkId": "plink_1Uorz3GzW6mclEER9CdNr0Wx"
   }
 ]
