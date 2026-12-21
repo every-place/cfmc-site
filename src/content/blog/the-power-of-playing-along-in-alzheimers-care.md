@@ -2,6 +2,7 @@
 title: "Navigating Confusion with Compassion: The Power of Playing Along in Alzheimer’s Care"
 description: "Interacting with a loved one who has Alzheimer’s and is experiencing confusion can be challenging—yet deeply rewarding."
 date: 2026-03-16
+image: /images/blog/the-power-of-playing-along-in-alzheimers-care.webp
 draft: false
 author: Kristen Dean
 membersOnly: false

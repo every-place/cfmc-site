@@ -117,6 +117,14 @@ main { display: block; }
 .post-list li { padding: 24px 0; border-bottom: 1px solid var(--line); }
 .post-list h2 { margin: 0 0 6px; font-size: 1.5rem; }
 .post-list h2 a { text-decoration: none; }
+.post-list li.has-img { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: start; }
+.post-thumb img { display: block; width: 150px; height: 150px; object-fit: cover; object-position: center 30%; border-radius: var(--radius); }
+@media (max-width: 560px) {
+  .post-list li.has-img { grid-template-columns: 88px 1fr; gap: 14px; }
+  .post-thumb img { width: 88px; height: 88px; }
+  .post-list h2 { font-size: 1.25rem; }
+}
+.post-hero { display: block; width: auto; max-width: 100%; height: auto; max-height: 560px; margin: 0 auto 32px; }
 .meta { color: var(--muted); font-size: .95rem; }
 .prose { padding: 8px 0 56px; }
 .prose img { border-radius: var(--radius); margin: 1.5em 0; }

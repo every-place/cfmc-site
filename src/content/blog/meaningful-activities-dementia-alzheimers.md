@@ -2,6 +2,7 @@
 title: "Cherishing Moments: The Vital Role of Meaningful Activities with Aging Loved Ones, Especially Those with Dementia and Alzheimer’s"
 description: "As our loved ones age, the sands of time seem to shift more quickly, and for those facing dementia or Alzheimer’s, the world can feel increasingly…"
 date: 2026-02-11
+image: /images/blog/meaningful-activities-dementia-alzheimers.webp
 draft: false
 author: Kristen Dean
 membersOnly: false
