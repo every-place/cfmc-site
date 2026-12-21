@@ -26,8 +26,9 @@ import careCardsLetter from './emails/dementia-care-cards.txt';
 import beyondTheCareLetter from './emails/beyond-the-care.txt';
 import heartfulLetter from './emails/heartful-of-activities.txt';
 import grandpaLetter from './emails/grandpa-memory-today.txt';
+import grandmaJesusLetter from './emails/grandma-remembers-jesus.txt';
 
-const LETTERS = { 'heart-journal': heartJournalLetter, 'dementia-care-cards': careCardsLetter, 'beyond-the-care': beyondTheCareLetter, 'heartful-of-activities': heartfulLetter, 'grandpa-memory-today': grandpaLetter };
+const LETTERS = { 'heart-journal': heartJournalLetter, 'dementia-care-cards': careCardsLetter, 'beyond-the-care': beyondTheCareLetter, 'heartful-of-activities': heartfulLetter, 'grandpa-memory-today': grandpaLetter, 'grandma-remembers-jesus': grandmaJesusLetter };
 const SITE = 'https://caringformycaregivers.com';
 
 export async function handleStripeWebhook(request, env) {

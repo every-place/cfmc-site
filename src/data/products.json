@@ -141,5 +141,43 @@
     "paymentLinkEnv": "GRANDPA_MEMORY_TODAY_PAYMENT_LINK",
     "disclaimer": "This book is for education and family support. It is not medical or mental-health advice; talk with your loved one’s healthcare team and your child’s doctor or counselor about specific concerns.",
     "paymentLinkId": "plink_1Uorz3GzW6mclEER9CdNr0Wx"
+  },
+  {
+    "slug": "grandma-remembers-jesus",
+    "name": "Grandma Remembers Jesus",
+    "subtitle": "A Gentle Story of Alzheimer’s, Family, and God’s Unforgettable Love",
+    "description": [
+      "Even when memories fade, God’s love remains.",
+      "Grandma Remembers Jesus is a beautifully illustrated Christian children’s book that explores the enduring power of faith, family, and unconditional love in the face of Alzheimer’s disease.",
+      "Lily treasures every moment spent with her Grandma Rose, from baking cookies and singing hymns to exploring the garden together. But when Grandma begins forgetting familiar faces, names, and everyday things, Lily finds herself facing confusing emotions and difficult questions.",
+      "Through gentle conversations, shared prayers, and cherished moments, Lily discovers that although Alzheimer’s may change the way Grandma remembers, it cannot change her worth or the depth of God’s love for her. Grandma’s enduring faith in Jesus becomes a beautiful source of comfort, hope, and connection.",
+      "Inspired by author Kristen Dean’s personal caregiving journey with her beloved Grandma Jessie, this book helps families approach difficult conversations about Alzheimer’s with compassion, understanding, and faith.",
+      "Inside this 30-page digital book, you’ll discover:"
+    ],
+    "bullets": [
+      "A heartwarming, beautifully illustrated Christian story",
+      "A child-friendly explanation of Alzheimer’s disease",
+      "Thoughtful family discussion questions",
+      "Meaningful memory-making activities",
+      "A heartfelt prayer to share together",
+      "Compassionate guidance for parents and caregivers",
+      "Research references and helpful family resources"
+    ],
+    "closing": [
+      "Perfect for families, grandparents, caregivers, churches, and anyone helping children navigate a loved one’s dementia journey.",
+      "More than just a children’s story, Grandma Remembers Jesus is a reminder that a person’s value is never measured by what they remember, and that no matter what Alzheimer’s may take away, they are never beyond the reach of God’s love."
+    ],
+    "format": "Instant PDF download, 30 pages, printable",
+    "image": "/images/store/grandma-remembers-jesus-cover.webp",
+    "imageWidth": 1100,
+    "imageHeight": 800,
+    "imageAlt": "Cover of Grandma Remembers Jesus by Kristen Dean: Lily and Grandma Rose reading a Bible together on a garden bench among roses",
+    "buyUrl": "https://buy.stripe.com/28EdR9dtv1wl1J1a9U6c005",
+    "buyLabel": "Get Grandma Remembers Jesus",
+    "file": "grandma-remembers-jesus.pdf",
+    "downloadName": "Grandma-Remembers-Jesus.pdf",
+    "paymentLinkEnv": "GRANDMA_REMEMBERS_JESUS_PAYMENT_LINK",
+    "disclaimer": "This book is for education and family support. It is not medical or mental-health advice; talk with your loved one’s healthcare team and your child’s doctor or counselor about specific concerns.",
+    "paymentLinkId": "plink_1UoyA7GzW6mclEERCcUGLnb5"
   }
 ]
