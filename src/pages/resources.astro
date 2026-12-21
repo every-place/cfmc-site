@@ -2,12 +2,9 @@
 import Base from '../layouts/Base.astro';
 import data from '../data/resources.json';
 
-type Resource = { name: string; url: string; phone?: string; description: string; location?: string };
-const groups: { title: string; intro?: string; items: Resource[] }[] = [
-  { title: 'If you are struggling right now', items: data.crisis },
-  { title: 'National organizations (U.S.)', items: data.national },
-  { title: 'Outside the U.S.', items: data.international },
-];
+type Resource = { name: string; url: string; phone?: string; tel?: string; description: string; location?: string };
+type Section = { id: string; short: string; title: string; intro?: string; items: Resource[]; tip?: { title: string; text: string } };
+const sections = data.sections as Section[];
 // Local resources are grouped by location (e.g. "Texas: Dallas area").
 const local = data.local as Resource[];
 const byLocation = local.reduce<Record<string, Resource[]>>((acc, r) => {
@@ -16,28 +13,40 @@ const byLocation = local.reduce<Record<string, Resource[]>>((acc, r) => {
   return acc;
 }, {});
 ---
-<Base title="Caregiver Resources" description="Helplines, organizations, and local support for caregivers.">
+<Base title="Caregiver Resources" description="Free helplines and organizations for caregivers: local help, dementia and illness support, care costs and benefits, rights, safety and grief.">
   <div class="container narrow">
     <header class="page-head">
       <p class="eyebrow">Resources</p>
       <h1>Help is closer than you think.</h1>
-      <p class="lead">Many caregivers don't know these services exist. Most are free. Save this page, and share it with someone who needs it.</p>
+      <p class="lead">Many caregivers don't know these services exist. Most are free. Save this page, and share it with someone who needs it. Tap a number to call, or a name to open the website.</p>
     </header>
 
-    {groups.map((g) => (
-      <section>
-        <h2>{g.title}</h2>
-        {g.items.map((r) => (
+    <nav class="res-jump" aria-label="Jump to a topic">
+      {sections.map((s) => <a href={`#${s.id}`}>{s.short}</a>)}
+      <a href="#near-you">Near you</a>
+    </nav>
+
+    {sections.map((s) => (
+      <section id={s.id}>
+        <h2>{s.title}</h2>
+        {s.intro && <p class="meta">{s.intro}</p>}
+        {s.items.map((r) => (
           <div class="resource">
             <h3><a href={r.url} rel="noopener" target="_blank">{r.name}</a></h3>
-            {r.phone && <div class="phone">{r.phone}</div>}
+            {r.phone && <div class="phone">{r.tel ? <a href={`tel:${r.tel}`}>{r.phone}</a> : r.phone}</div>}
             <p>{r.description}</p>
           </div>
         ))}
+        {s.tip && (
+          <div class="note res-tip">
+            <p><strong>{s.tip.title}</strong></p>
+            <p>{s.tip.text}</p>
+          </div>
+        )}
       </section>
     ))}
 
-    <section>
+    <section id="near-you">
       <h2>Local support near you</h2>
       {Object.keys(byLocation).length === 0 ? (
         <div class="note">
@@ -50,7 +59,7 @@ const byLocation = local.reduce<Record<string, Resource[]>>((acc, r) => {
             {items.map((r) => (
               <div class="resource">
                 <h3><a href={r.url} rel="noopener" target="_blank">{r.name}</a></h3>
-                {r.phone && <div class="phone">{r.phone}</div>}
+                {r.phone && <div class="phone">{r.tel ? <a href={`tel:${r.tel}`}>{r.phone}</a> : r.phone}</div>}
                 <p>{r.description}</p>
               </div>
             ))}
@@ -59,6 +68,6 @@ const byLocation = local.reduce<Record<string, Resource[]>>((acc, r) => {
       )}
     </section>
 
-    <p class="meta" style="margin:40px 0 56px">Links go to outside organizations that Caring for My Caregivers is not affiliated with. This site shares encouragement and general information, not medical advice.</p>
+    <p class="meta" style="margin:40px 0 56px">Phone numbers and links were checked in December 2026. Links go to outside organizations that Caring for My Caregivers is not affiliated with. This site shares encouragement and general information, not medical advice.</p>
   </div>
 </Base>

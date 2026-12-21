@@ -206,3 +206,9 @@ h1 .script, h2 .script { font-size: 1.35em; }
 .join-gift .join-lead { margin: 0; }
 @media (max-width: 560px) { .join-gift { grid-template-columns: 1fr; text-align: center; justify-items: center; } .join-gift img { width: 130px; } }
 .join-page .join { border-top: 0; padding-top: 64px; padding-bottom: 64px; }
+.resource .phone a { color: inherit; text-decoration: none; }
+.res-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.res-jump a { font-size: .85rem; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; background: #fff; }
+.res-tip { margin: 12px 0 8px; }
+.res-tip p { margin: 4px 0; }
+section[id] { scroll-margin-top: 90px; }

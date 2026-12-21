@@ -1,57 +1,343 @@
 {
-  "national": [
+  "sections": [
     {
-      "name": "Alzheimer's Association 24/7 Helpline",
-      "url": "https://www.alz.org/help-support/resources/helpline",
-      "phone": "1-800-272-3900",
-      "description": "Free, confidential support any time, day or night, from specialists and master's-level clinicians. Help is available in many languages."
+      "id": "crisis",
+      "short": "Crisis help",
+      "title": "If you are struggling right now",
+      "intro": "Call 911 if someone is in immediate danger.",
+      "items": [
+        {
+          "name": "988 Suicide & Crisis Lifeline (U.S.)",
+          "url": "https://988lifeline.org",
+          "phone": "Call or text 988",
+          "tel": "988",
+          "description": "Caregiving can be crushing, and caregivers matter too. If you are feeling hopeless or thinking about suicide, free and confidential support is available 24/7 by phone, text, or chat."
+        }
+      ]
     },
     {
-      "name": "Alzheimer's Foundation of America",
-      "url": "https://alzfdn.org",
-      "phone": "1-866-232-8484",
-      "description": "A helpline staffed by licensed social workers, plus education and programs for families."
+      "id": "local",
+      "short": "Local help",
+      "title": "Help at home and in your community",
+      "items": [
+        {
+          "name": "Eldercare Locator",
+          "url": "https://eldercare.acl.gov",
+          "phone": "800-677-1116",
+          "tel": "+18006771116",
+          "description": "Ask about respite, rides or meals for an older adult."
+        },
+        {
+          "name": "National Caregiver Help Desk",
+          "url": "https://caregiveraction.org/helpdesk/",
+          "phone": "855-227-3640",
+          "tel": "+18552273640",
+          "description": "Talk through a care challenge and plan your next step."
+        },
+        {
+          "name": "United Way 211",
+          "url": "https://211.org",
+          "phone": "211",
+          "tel": "211",
+          "description": "Find local help with rent, food, shelter or bills."
+        },
+        {
+          "name": "Disability Information and Access Line",
+          "url": "https://dial.acl.gov",
+          "phone": "888-677-1199",
+          "tel": "+18886771199",
+          "description": "Find services that support independent living."
+        },
+        {
+          "name": "ARCH National Respite Network",
+          "url": "https://archrespite.org",
+          "description": "Help finding respite care, so you can take a break while your loved one is cared for."
+        },
+        {
+          "name": "Family Caregiver Alliance",
+          "url": "https://www.caregiver.org",
+          "description": "Fact sheets, online support groups, and state-by-state information on services for family caregivers."
+        },
+        {
+          "name": "AARP Family Caregiving",
+          "url": "https://www.aarp.org/caregiving/",
+          "description": "Guides on care planning, finances, and legal matters, and a resource finder for caregivers."
+        }
+      ],
+      "tip": {
+        "title": "When you need a break, ask about respite care",
+        "text": "“I care for someone in ZIP code _____. I need someone to take over for a few hours. What options are available? What do they cost? Is there a waitlist?”"
+      }
     },
     {
-      "name": "Eldercare Locator",
-      "url": "https://eldercare.acl.gov",
-      "phone": "1-800-677-1116",
-      "description": "A public service that connects you with local services for older adults and caregivers, such as meals, transportation, and in-home help."
+      "id": "family",
+      "short": "Food & bills",
+      "title": "Family support, food and utility bills",
+      "items": [
+        {
+          "name": "VA Caregiver Support Line",
+          "url": "https://www.caregiver.va.gov/CAREGIVER/Caregiver_Support_Line.asp",
+          "phone": "855-260-3274",
+          "tel": "+18552603274",
+          "description": "Ask about programs for people caring for veterans."
+        },
+        {
+          "name": "Family Voices",
+          "url": "https://familyvoices.org/contact/",
+          "phone": "888-835-5669",
+          "tel": "+18888355669",
+          "description": "Find family support for a child with complex health needs."
+        },
+        {
+          "name": "USDA National Hunger Hotline",
+          "url": "https://www.fna.usda.gov/national-hunger-hotline",
+          "phone": "866-348-6479",
+          "tel": "+18663486479",
+          "description": "Find emergency food providers and nutrition programs."
+        },
+        {
+          "name": "National Energy Assistance Referral Project",
+          "url": "https://liheapch.acf.gov/contact.htm",
+          "phone": "866-674-6327",
+          "tel": "+18666746327",
+          "description": "Ask where to apply for help with heating or cooling bills."
+        }
+      ]
     },
     {
-      "name": "Family Caregiver Alliance",
-      "url": "https://www.caregiver.org",
-      "description": "Fact sheets, online support groups, and state-by-state information on services for family caregivers."
+      "id": "dementia",
+      "short": "Dementia",
+      "title": "Memory loss and changes in behavior",
+      "intro": "If you’re unsure what to ask, start by describing the hardest part of your day.",
+      "items": [
+        {
+          "name": "Alzheimer’s Association 24/7 Helpline",
+          "url": "https://www.alz.org/help-support/resources/helpline",
+          "phone": "800-272-3900",
+          "tel": "+18002723900",
+          "description": "Talk through a difficult moment or find a support group. Free and confidential, day or night, in many languages."
+        },
+        {
+          "name": "Alzheimer’s Foundation of America",
+          "url": "https://alzfdn.org/contact-social-worker/",
+          "phone": "866-232-8484",
+          "tel": "+18662328484",
+          "description": "Speak with a licensed social worker seven days a week."
+        },
+        {
+          "name": "National Institute on Aging: ADEAR Center",
+          "url": "https://www.nia.nih.gov/contact",
+          "phone": "800-438-4380",
+          "tel": "+18004384380",
+          "description": "Request dementia guides in English or Spanish."
+        },
+        {
+          "name": "Lewy Body Dementia Association: Lewy Line",
+          "url": "https://lbda.org/lbda-lewy-line",
+          "phone": "800-539-9767",
+          "tel": "+18005399767",
+          "description": "Ask for support specific to Lewy body dementia."
+        }
+      ],
+      "tip": {
+        "title": "When the same question comes up again and again",
+        "text": "“My loved one keeps asking when we’re going home, even when we’re home. What could I say in that moment? Can you help me find a caregiver group?”"
+      }
     },
     {
-      "name": "National Institute on Aging: Alzheimer's and Dementia",
-      "url": "https://www.nia.nih.gov/health/alzheimers-and-dementia",
-      "description": "Reliable, plain-language information about the disease, caregiving, and research from the U.S. government."
+      "id": "illness",
+      "short": "Other illnesses",
+      "title": "More support by diagnosis",
+      "items": [
+        {
+          "name": "Association for Frontotemporal Degeneration",
+          "url": "https://www.theaftd.org/contact/",
+          "phone": "866-507-7222",
+          "tel": "+18665077222",
+          "description": "Find guidance and family support for FTD."
+        },
+        {
+          "name": "Parkinson’s Foundation",
+          "url": "https://www.parkinson.org/resources-support/helpline",
+          "phone": "800-473-4636",
+          "tel": "+18004734636",
+          "description": "Ask about Parkinson’s care and local resources."
+        },
+        {
+          "name": "American Stroke Association: Family Warmline",
+          "url": "https://www.stroke.org/en/help-and-support/for-family-caregivers/stroke-family-warmline",
+          "phone": "888-478-7653",
+          "tel": "+18884787653",
+          "description": "Talk about life after a stroke. A specialist may call back."
+        },
+        {
+          "name": "American Cancer Society 24/7 Helpline",
+          "url": "https://www.cancer.org/about-us/online-help/contact-us.html",
+          "phone": "800-227-2345",
+          "tel": "+18002272345",
+          "description": "Ask about cancer care and available support programs."
+        }
+      ]
     },
     {
-      "name": "ARCH National Respite Network",
-      "url": "https://archrespite.org",
-      "description": "Help finding respite care, so you can take a break while your loved one is cared for."
+      "id": "coverage",
+      "short": "Insurance",
+      "title": "Health coverage and insurance questions",
+      "intro": "Start with the program that fits your question. Eligibility, costs and funding vary.",
+      "items": [
+        {
+          "name": "Medicare",
+          "url": "https://www.medicare.gov/about-us/contact-medicare",
+          "phone": "800-633-4227",
+          "tel": "+18006334227",
+          "description": "Ask about coverage, a bill or a specific claim."
+        },
+        {
+          "name": "State Health Insurance Assistance Program (SHIP)",
+          "url": "https://www.shiphelp.org/",
+          "phone": "877-839-2675",
+          "tel": "+18778392675",
+          "description": "Get free, individual Medicare counseling."
+        },
+        {
+          "name": "Medicare Rights Center",
+          "url": "https://www.medicarerights.org/contact",
+          "phone": "800-333-4114",
+          "tel": "+18003334114",
+          "description": "Ask what to do if Medicare denies coverage."
+        },
+        {
+          "name": "Medicaid: federal contact",
+          "url": "https://www.medicaid.gov/about-us/contact-us",
+          "phone": "877-267-2323",
+          "tel": "+18772672323",
+          "description": "Use the website to find your state office for applications."
+        }
+      ]
     },
     {
-      "name": "AARP Family Caregiving",
-      "url": "https://www.aarp.org/caregiving/",
-      "description": "Guides on care planning, finances, and legal matters, and a resource finder for caregivers."
-    }
-  ],
-  "international": [
+      "id": "money",
+      "short": "Money & work",
+      "title": "Income, medical expenses and time away from work",
+      "items": [
+        {
+          "name": "Social Security Administration",
+          "url": "https://www.ssa.gov/ssi/",
+          "phone": "800-772-1213",
+          "tel": "+18007721213",
+          "description": "Ask about Supplemental Security Income (SSI)."
+        },
+        {
+          "name": "NeedyMeds",
+          "url": "https://www.needymeds.org/contact-us",
+          "phone": "800-503-6897",
+          "tel": "+18005036897",
+          "description": "Look for programs that lower prescription costs."
+        },
+        {
+          "name": "Patient Advocate Foundation",
+          "url": "https://www.patientadvocate.org/connect-with-services/",
+          "phone": "800-532-5274",
+          "tel": "+18005325274",
+          "description": "Ask about case management for serious illness and bills."
+        },
+        {
+          "name": "U.S. Department of Labor: Wage and Hour Division",
+          "url": "https://www.dol.gov/agencies/whd/fmla",
+          "phone": "866-487-9243",
+          "tel": "+18664879243",
+          "description": "Ask if you qualify for job-protected family leave."
+        }
+      ],
+      "tip": {
+        "title": "Can a family caregiver get paid?",
+        "text": "Ask your state Medicaid office, “Does my relative qualify for self-directed care? Can a family member be paid under that program?” Rules vary by state."
+      }
+    },
     {
-      "name": "Alzheimer's Disease International",
-      "url": "https://www.alzint.org",
-      "description": "The worldwide federation of Alzheimer associations. Use its member list to find the association in your country."
-    }
-  ],
-  "crisis": [
+      "id": "safety",
+      "short": "Safety",
+      "title": "If you’re worried about someone’s care or safety",
+      "intro": "Call 911 if someone is in immediate danger. The resources below are for nonemergencies.",
+      "items": [
+        {
+          "name": "Adult Protective Services (referral through the Eldercare Locator)",
+          "url": "https://acl.gov/programs/protection-and-advocacy-systems/what-if-i-suspect-abuse-neglect-or-exploitation",
+          "phone": "800-677-1116",
+          "tel": "+18006771116",
+          "description": "Ask where to report suspected abuse or neglect locally."
+        },
+        {
+          "name": "Long-Term Care Ombudsman (Consumer Voice)",
+          "url": "https://theconsumervoice.org/get-help/",
+          "phone": "State directory",
+          "description": "Find a care facility resident advocate. Use the state directory on the website."
+        },
+        {
+          "name": "National Elder Fraud Hotline",
+          "url": "https://ovc.ojp.gov/program/elder-fraud-abuse/national-elder-fraud-hotline",
+          "phone": "833-372-8311",
+          "tel": "+18333728311",
+          "description": "Get help reporting financial fraud affecting someone 60+."
+        },
+        {
+          "name": "Legal Services Corporation: I Need Legal Help",
+          "url": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+          "phone": "Local directory",
+          "description": "Find civil legal aid for people with limited income. Use the local directory on the website."
+        }
+      ],
+      "tip": {
+        "title": "When you’re worried about care in a facility",
+        "text": "“I’m concerned about something that happened in my loved one’s care home. Can I speak with the local ombudsman about what happened and what to do?”"
+      }
+    },
     {
-      "name": "988 Suicide & Crisis Lifeline (U.S.)",
-      "url": "https://988lifeline.org",
-      "phone": "Call or text 988",
-      "description": "Caregiving can be crushing, and caregivers matter too. If you are feeling hopeless or thinking about suicide, free and confidential support is available 24/7 by phone, text, or chat."
+      "id": "loss",
+      "short": "Rights & grief",
+      "title": "Disability rights, serious illness and loss",
+      "items": [
+        {
+          "name": "ADA Information Line",
+          "url": "https://www.ada.gov/infoline/",
+          "phone": "800-514-0301",
+          "tel": "+18005140301",
+          "description": "Ask about disability rights and access to services."
+        },
+        {
+          "name": "CancerCare",
+          "url": "https://www.cancercare.org/about/contact-us",
+          "phone": "800-813-4673",
+          "tel": "+18008134673",
+          "description": "Ask about support groups for cancer caregivers."
+        },
+        {
+          "name": "Hospice Foundation of America",
+          "url": "https://hospicefoundation.org/about-us/contact-hfa/",
+          "phone": "800-854-3402",
+          "tel": "+18008543402",
+          "description": "Ask about hospice services or coping with grief."
+        },
+        {
+          "name": "GriefShare",
+          "url": "https://www.griefshare.org/",
+          "phone": "800-395-5755",
+          "tel": "+18003955755",
+          "description": "Find a faith-based grief group after a loved one dies."
+        }
+      ]
+    },
+    {
+      "id": "international",
+      "short": "Outside the U.S.",
+      "title": "Outside the U.S.",
+      "items": [
+        {
+          "name": "Alzheimer's Disease International",
+          "url": "https://www.alzint.org",
+          "description": "The worldwide federation of Alzheimer associations. Use its member list to find the association in your country."
+        }
+      ]
     }
   ],
   "local": []
