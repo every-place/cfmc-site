@@ -2,6 +2,7 @@
 title: "Still Your Spouse, Still Your Caregiver: Gentle Ways to Stay Close When Intimacy Feels Hard"
 description: "When dementia enters a marriage, everything shifts. Gentle ways to stay close to your spouse when intimacy feels hard."
 date: 2026-03-17
+image: /images/blog/still-your-spouse-still-your-caregiver.webp
 draft: false
 author: Kristen Dean
 membersOnly: false

@@ -2,6 +2,7 @@
 title: "“It’s Going to Be Okay”: Reassuring Your Loved One Who Knows They’re Forgetting"
 description: "Imagine sitting with your mom, dad, or spouse and watching their eyes fill with quiet panic as they whisper, “I’m losing my mind…"
 date: 2026-03-24
+image: /images/blog/reassuring-your-loved-one-who-knows-theyre-forgetting.webp
 draft: false
 author: Kristen Dean
 membersOnly: false

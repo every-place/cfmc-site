@@ -17,7 +17,7 @@ const date = post.data.date.toLocaleDateString('en-US', { year: 'numeric', month
       <h1>{post.data.title}</h1>
       <p class="meta">{date} &middot; {post.data.author}</p>
     </header>
-    {post.data.image && <img class="rounded" src={post.data.image} alt="" />}
+    {post.data.image && <img class="rounded post-hero" src={post.data.image} alt={post.data.title} />}
     <div class="prose"><Content /></div>
   </article>
 </Base>

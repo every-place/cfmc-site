@@ -2,6 +2,7 @@
 title: "Setting Healthy Boundaries When a Loved One Lashes Out"
 description: "Caring for a loved one who sometimes lashes out in anger is one of the hardest parts of this journey."
 date: 2026-03-22
+image: /images/blog/setting-healthy-boundaries-when-a-loved-one-lashes-out.webp
 draft: false
 author: Kristen Dean
 membersOnly: false

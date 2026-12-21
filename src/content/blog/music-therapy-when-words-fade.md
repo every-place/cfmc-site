@@ -2,6 +2,7 @@
 title: "Music Therapy: A Tender Gift That Reaches the Heart When Words Fade"
 description: "As we watch our beloved parents, spouses, or friends journey through the quiet storms of dementia or Alzheimer’s, every moment of true connection…"
 date: 2026-02-11
+image: /images/blog/music-therapy-when-words-fade.webp
 draft: false
 author: Kristen Dean
 membersOnly: false

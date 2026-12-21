@@ -13,10 +13,13 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
     </header>
     <ul class="post-list" style="margin-bottom:56px">
       {posts.map((p) => (
-        <li>
+        <li class={p.data.image ? 'has-img' : undefined}>
+          {p.data.image && <a class="post-thumb" href={`/blog/${p.id}`} tabindex="-1" aria-hidden="true"><img src={p.data.image} alt="" loading="lazy" width="150" height="150" /></a>}
+          <div>
           <h2><a href={`/blog/${p.id}`}>{p.data.title}</a></h2>
           <p class="meta">{fmt(p.data.date)} &middot; {p.data.author}</p>
           <p>{p.data.description}</p>
+          </div>
         </li>
       ))}
     </ul>

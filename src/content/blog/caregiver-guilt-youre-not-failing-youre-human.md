@@ -2,6 +2,7 @@
 title: "That Heavy Guilt Whisper: You’re Not Failing—You’re Human"
 description: "I’ve been thinking a lot lately about something so many of us carry quietly: caregiver guilt."
 date: 2026-03-14
+image: /images/blog/caregiver-guilt-youre-not-failing-youre-human.webp
 draft: false
 author: Kristen Dean
 membersOnly: false

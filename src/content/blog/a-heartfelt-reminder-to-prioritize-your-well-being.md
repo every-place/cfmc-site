@@ -2,6 +2,7 @@
 title: "Caring for My Caregivers: A Heartfelt Reminder to Prioritize Your Own Well-Being"
 description: "First off, from the bottom of my heart, thank you. Thank you for being here, for your unwavering dedication, and for the love you pour into caring…"
 date: 2026-03-10
+image: /images/blog/a-heartfelt-reminder-to-prioritize-your-well-being.webp
 draft: false
 author: Kristen Dean
 membersOnly: false

@@ -2,6 +2,7 @@
 title: "That Gentle, Heartbreaking Shift: When You Step Into the Caregiver Role"
 description: "Dear one, if you’re feeling the quiet ache of roles changing…"
 date: 2026-03-09
+image: /images/blog/stepping-into-the-caregiver-role.webp
 draft: false
 author: Kristen Dean
 membersOnly: false

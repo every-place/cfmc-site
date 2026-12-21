@@ -2,7 +2,7 @@
 title: Welcome to Caring for My Caregivers
 description: A new home to support, encourage, and empower caregivers of every kind, with practical tips, resources, and gentle reminders that you matter too.
 date: 2026-12-05
-image: /images/blog/cfmc-logo.webp
+image: /images/logo.webp
 draft: false
 author: Kristen Dean
 membersOnly: false

@@ -2,6 +2,7 @@
 title: "To the Heart That Never Stops Caring: A Gentle Reminder to Rest"
 description: "The way you keep showing up, even on the days when your body feels heavy and your heart is tired."
 date: 2026-03-12
+image: /images/blog/a-gentle-reminder-to-rest.webp
 draft: false
 author: Kristen Dean
 membersOnly: false

@@ -2,6 +2,7 @@
 title: "Caring for the Caregiver: Gentle Self-Care to Prevent Burnout When Loving Someone with Dementia or Alzheimer’s"
 description: "If you’re caring for a loved one with dementia or Alzheimer’s, you already know the depth of love it takes—the quiet patience during confusing…"
 date: 2026-02-12
+image: /images/blog/gentle-self-care-to-prevent-caregiver-burnout.webp
 draft: false
 author: Kristen Dean
 membersOnly: false

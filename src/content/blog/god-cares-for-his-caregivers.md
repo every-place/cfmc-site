@@ -2,6 +2,7 @@
 title: "God Cares For His Caregivers"
 description: "In the quiet battles—I see you. The one who wakes before dawn to give medicine, adjust pillows, hold a trembling hand."
 date: 2026-03-18
+image: /images/blog/god-cares-for-his-caregivers.webp
 draft: false
 author: Kristen Dean
 membersOnly: false
