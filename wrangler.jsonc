@@ -21,7 +21,7 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/oauth/*", "/admin", "/admin/*", "/download/*", "/stripe/*", "/gift", "/gift/"],
+    "run_worker_first": ["/oauth/*", "/admin", "/admin/*", "/download/*", "/stripe/*", "/gift", "/gift/", "/gift/link", "/g/*"],
     "not_found_handling": "404-page"
   }
 }
