@@ -3,7 +3,7 @@
 // Almost everything is the static Astro site in ./dist, served by Cloudflare's asset
 // handler. Routes that run code: /download/* (paid PDFs, see downloads.js), /stripe/webhook
 // (thank-you email after a purchase, see thank-you-email.js), /gift (gift certificate
-// link previews, see gift-preview.js), /admin/stats (private business
+// link previews, see gift-preview.js), /gift/link + /g/<code> (short gift links, see gift-link.js), /admin/stats (private business
 // dashboard, see dashboard.js), /admin/publishing (private product publishing checklists,
 // see publishing.js) and /oauth/*, the "Sign in with GitHub" step
 // for the blog editor at /admin (Sveltia CMS). The editor then saves posts straight to
@@ -18,6 +18,7 @@ import { handleStripeWebhook } from './thank-you-email.js';
 import { handleDashboard } from './dashboard.js';
 import { handleGiftPage } from './gift-preview.js';
 import { handlePublishing } from './publishing.js';
+import { handleGiftLink, handleShortGift } from './gift-link.js';
 
 const COOKIE = 'cfmc-oauth-state';
 
@@ -34,6 +35,8 @@ export default {
     if (url.pathname === '/oauth/callback') return callback(request, env, url);
     if (url.pathname.startsWith('/download/')) return handleDownload(request, env, url);
     if (url.pathname === '/gift' || url.pathname === '/gift/') return handleGiftPage(request, env, url);
+    if (url.pathname === '/gift/link') return handleGiftLink(request, env, url);
+    if (url.pathname.startsWith('/g/')) return handleShortGift(request, env, url);
     if (url.pathname === '/stripe/webhook') return handleStripeWebhook(request, env);
     if (url.pathname === '/admin/stats' || url.pathname === '/admin/stats/') return handleDashboard(request, env, url);
     if (url.pathname === '/admin/publishing' || url.pathname === '/admin/publishing/') return handlePublishing(request, env, url);

@@ -158,18 +158,44 @@ const picks = Object.fromEntries(Object.entries(themes).map(([k, t]) => [k, Arra
       } else {
         $('gift-tools').hidden = false;
         $('print').addEventListener('click', () => window.print());
-        const name = product.querySelector('.gift-name')!.textContent;
+        const name = product.querySelector('.gift-name')!.textContent || '';
         const subject = `${occasions[occasion]}${to ? `, ${to}` : ''}! A gift for you`;
-        const body = `${to ? `Dear ${to},\n\n` : ''}I'm giving you "${name}" by Kristen Dean of Caring for My Caregivers.${note ? `\n\n${note}` : ''}\n\nOpen your gift here:\n${shareUrl}${from ? `\n\nWith love,\n${from}` : ''}`;
-        const su = encodeURIComponent(subject), bo = encodeURIComponent(body);
-        $('email-gmail').href = `https://mail.google.com/mail/?view=cm&fs=1&su=${su}&body=${bo}`;
-        $('email-outlook').href = `https://outlook.live.com/mail/0/deeplink/compose?subject=${su}&body=${bo}`;
-        $('email-yahoo').href = `https://compose.mail.yahoo.com/?subject=${su}&body=${bo}`;
-        $('email-other').href = `mailto:?subject=${su}&body=${bo}`;
+        // The email shows a short link (/g/<code>, see worker/gift-link.js) under the book's
+        // title. Compose links only take plain text, so "Copy the email" also copies a
+        // formatted version where the title itself is the link.
+        let link = shareUrl;
+        const bodyText = () => `${to ? `Dear ${to},\n\n` : ''}I'm giving you "${name}" by Kristen Dean of Caring for My Caregivers.${note ? `\n\n${note}` : ''}\n\nOpen your gift, "${name}":\n${link}${from ? `\n\nWith love,\n${from}` : ''}`;
+        const esc = (t: string) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+        const bodyHtml = () => `${to ? `<p>Dear ${esc(to)},</p>` : ''}<p>I'm giving you "${esc(name)}" by Kristen Dean of Caring for My Caregivers.</p>${note ? `<p>${esc(note).replace(/\n/g, '<br>')}</p>` : ''}<p>Open your gift: <a href="${esc(link)}">${esc(name)}</a></p>${from ? `<p>With love,<br>${esc(from)}</p>` : ''}`;
+        const setLinks = () => {
+          const su = encodeURIComponent(subject), bo = encodeURIComponent(bodyText());
+          $('email-gmail').href = `https://mail.google.com/mail/?view=cm&fs=1&su=${su}&body=${bo}`;
+          $('email-outlook').href = `https://outlook.live.com/mail/0/deeplink/compose?subject=${su}&body=${bo}`;
+          $('email-yahoo').href = `https://compose.mail.yahoo.com/?subject=${su}&body=${bo}`;
+          $('email-other').href = `mailto:?subject=${su}&body=${bo}`;
+        };
+        setLinks();
+        // Swap in the short link as soon as the site makes one (the long link still works).
+        fetch('/gift/link', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ product: slug, session_id: id, to, from, occasion, note }),
+        }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+          if (d && typeof d.url === 'string' && d.url.startsWith(location.origin + '/g/')) { link = d.url; setLinks(); }
+        }).catch(() => {});
         $('email-copy').addEventListener('click', async () => {
           const status = $('email-status');
-          try { await navigator.clipboard.writeText(`${subject}\n\n${body}`); status.textContent = 'Email copied. Open your email, start a new message, and paste it in.'; }
-          catch { status.textContent = `${subject} ${body}`; }
+          const text = `${subject}\n\n${bodyText()}`;
+          try {
+            if (window.ClipboardItem) {
+              await navigator.clipboard.write([new ClipboardItem({
+                'text/plain': new Blob([text], { type: 'text/plain' }),
+                'text/html': new Blob([bodyHtml()], { type: 'text/html' }),
+              })]);
+            } else await navigator.clipboard.writeText(text);
+            status.textContent = 'Email copied. Open your email, start a new message, and paste it in. Copy the subject line from here: ' + subject;
+          }
+          catch { status.textContent = text; }
         });
         $('email-toggle').addEventListener('click', () => {
           const menu = $('email-menu');
@@ -181,13 +207,13 @@ const picks = Object.fromEntries(Object.entries(themes).map(([k, t]) => [k, Arra
           const share = $('share');
           share.hidden = false;
           share.addEventListener('click', () => {
-            navigator.share({ title: subject, text: `${to ? `${to}, ` : ''}here's a gift for you from Caring for My Caregivers:`, url: shareUrl }).catch(() => {});
+            navigator.share({ title: subject, text: `${to ? `${to}, ` : ''}here's a gift for you from Caring for My Caregivers, "${name}":`, url: link }).catch(() => {});
           });
         }
         $('copy').addEventListener('click', async () => {
           const status = $('copied');
-          try { await navigator.clipboard.writeText(shareUrl); status.textContent = 'Link copied. Paste it into a text or message.'; }
-          catch { status.textContent = shareUrl; }
+          try { await navigator.clipboard.writeText(link); status.textContent = 'Link copied. Paste it into a text or message.'; }
+          catch { status.textContent = link; }
         });
         const back = new URL('/thank-you', location.origin);
         back.searchParams.set('product', slug);
